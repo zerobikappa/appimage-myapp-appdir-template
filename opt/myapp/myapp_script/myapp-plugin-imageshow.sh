@@ -76,13 +76,13 @@ function imageshow_show_coverimage() {
 
     if [[ "$MYAPP_IMAGESHOW_TYPE" == "sixel" ]];
     then
-        cat "${APPDIR}"/opt/"${MYAPP_NAME}"/myapp_other/*.sixel
+        cat "${APPDIR}"/opt/"${MYAPP_NAME}"/myapp_other/cover/*.sixel
     elif [[ "$MYAPP_IMAGESHOW_TYPE" == "terminology" ]] && (command -v tycat >/dev/null 2>&1);
     then
-        tycat "${APPDIR}"/opt/"${MYAPP_NAME}"/myapp_other/*.png
+        tycat "${APPDIR}"/opt/"${MYAPP_NAME}"/myapp_other/cover/*.png
     elif [[ "$MYAPP_IMAGESHOW_TYPE" == "kitty" ]] && (command -v kitten >/dev/null 2>&1);
     then
-        kitten icat "${APPDIR}"/opt/"${MYAPP_NAME}"/myapp_other/*.png
+        kitten icat "${APPDIR}"/opt/"${MYAPP_NAME}"/myapp_other/cover/*.png
     else
         echo "(terminal does not support showing image)"
     fi

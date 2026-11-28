@@ -2,7 +2,7 @@
 
 # AppRun Script version
 # date -u +%s
-MYAPPRUN_VERSION=3.4.1
+MYAPPRUN_VERSION=3.4.2
 export MYAPPRUN_VERSION
 
 
