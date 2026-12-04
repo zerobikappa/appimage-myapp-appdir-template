@@ -2,12 +2,12 @@
 
 ##############################################
 ## Bash source setting
-if [[ $MYAPP_PLUGIN_DEBUG_SOURCED -eq 1 ]];
+if [[ $KPAPP_PLUGIN_DEBUG_SOURCED -eq 1 ]];
 then
     return
 else
-    MYAPP_PLUGIN_DEBUG_SOURCED=1
-    export MYAPP_PLUGIN_DEBUG_SOURCED
+    KPAPP_PLUGIN_DEBUG_SOURCED=1
+    export KPAPP_PLUGIN_DEBUG_SOURCED
 fi
 ##############################################
 
@@ -15,7 +15,7 @@ fi
 #############################################
 ## print environment variables.
 # optional env:
-#     $MYAPPDEBUG_COLOR: if set to 1, will show the message with color.
+#     $KPAPPDEBUG_COLOR: if set to 1, will show the message with color.
 #
 # receive arguments:
 #     environment variable name without any $ and {} symbols.
@@ -28,7 +28,7 @@ fi
 #     echo variable name and value with below format:
 #         name=value
 function debug_print_env(){
-    if [[ $MYAPPDEBUG_COLOR -eq 1 ]];
+    if [[ $KPAPPDEBUG_COLOR -eq 1 ]];
     then
         for i in "$@";
         do
@@ -71,7 +71,7 @@ function debug_fd_switch(){
 #############################################
 ## set debug message level.
 # Optional env:
-#     $MYAPPDEBUG:
+#     $KPAPPDEBUG:
 #       1:
 #         if set to int 1, only show extra debug
 #         info.
@@ -85,13 +85,13 @@ function debug_fd_switch(){
 #         no debug info,
 #         only show message from &1 and &2.
 function debug_set(){
-    if [[ "$MYAPPDEBUG" -eq 2 ]];
+    if [[ "$KPAPPDEBUG" -eq 2 ]];
     then
         # use bash debug + buildin debug info
         set -x
-        MYAPPDEBUG=1
+        KPAPPDEBUG=1
         debug_fd_switch "on"
-    elif [[ "$MYAPPDEBUG" -eq 1 ]];
+    elif [[ "$KPAPPDEBUG" -eq 1 ]];
     then
         # only use buildin debug info
         set +x
@@ -99,7 +99,7 @@ function debug_set(){
     else
         # invalid value, reset to empty
         set +x
-        unset MYAPPDEBUG
+        unset KPAPPDEBUG
         debug_fd_switch "off"
     fi
 }

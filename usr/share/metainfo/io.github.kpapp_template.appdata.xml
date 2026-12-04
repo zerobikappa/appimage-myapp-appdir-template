@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.kpapp_template</id>
+  
+  <name>kpapp-template</name>
+  <summary>appimage appdir template</summary>
+  
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>WTFPL</project_license>
+  
+  <description>
+    <p>
+      My bash script tool to install or test windows .exe before bundle it into .appimage package.
+    </p>
+  </description>
+  
+  <launchable type="desktop-id">io.github.kpapp_template.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/zerobikappa/kpapp-template/main/backup/screenshot.backup/screenshot01.png</image>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/zerobikappa/kpapp-template/main/backup/screenshot.backup/screenshot02.png</image>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/zerobikappa/kpapp-template/main/backup/screenshot.backup/screenshot03.png</image>
+    </screenshot>
+  </screenshots>
+</component>

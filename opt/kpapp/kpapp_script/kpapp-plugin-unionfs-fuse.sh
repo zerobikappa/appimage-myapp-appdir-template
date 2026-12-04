@@ -2,17 +2,17 @@
 
 ##############################################
 ## Bash source setting
-if [[ $MYAPP_PLUGIN_UNIONFS_FUSE_SOURCED -eq 1 ]];
+if [[ $KPAPP_PLUGIN_UNIONFS_FUSE_SOURCED -eq 1 ]];
 then
     return
 else
-    MYAPP_PLUGIN_UNIONFS_FUSE_SOURCED=1
-    export MYAPP_PLUGIN_UNIONFS_FUSE_SOURCED
+    KPAPP_PLUGIN_UNIONFS_FUSE_SOURCED=1
+    export KPAPP_PLUGIN_UNIONFS_FUSE_SOURCED
 fi
 
 
 # only for code analysis with coc.vim
-source ./myapp-debug.sh 2>/dev/null
+source ./kpapp-debug.sh 2>/dev/null
 ##############################################
 
 #############################################
@@ -41,23 +41,23 @@ function mpPlugin_fusetool_setBin(){
 #   $APPDIR
 #
 # Optional env:
-#   $MYAPP_NAME
+#   $KPAPP_NAME
 #
 # Export env:
-#   $LOWERDIR_MYAPP
-#   $UPPERDIR_MYAPP
-#   $MNT_MYAPP
+#   $LOWERDIR_KPAPP
+#   $UPPERDIR_KPAPP
+#   $MNT_KPAPP
 #   $LOWERDIR_HOME
 #   $UPPERDIR_HOME
 #   $MNT_HOME
 function mpPlugin_fusetool_setVar(){
-    LOWERDIR_MYAPP="${APPDIR}/opt/${MYAPP_NAME}"
-    LOWERDIR_MYAPP=$( readlink -m "${LOWERDIR_MYAPP}" )
-    UPPERDIR_MYAPP="${APPIMAGE_CACHE_DIR}/opt/${MYAPP_NAME}"
-    UPPERDIR_MYAPP=$( readlink -m "${UPPERDIR_MYAPP}" )
+    LOWERDIR_KPAPP="${APPDIR}/opt/${KPAPP_NAME}"
+    LOWERDIR_KPAPP=$( readlink -m "${LOWERDIR_KPAPP}" )
+    UPPERDIR_KPAPP="${APPIMAGE_CACHE_DIR}/opt/${KPAPP_NAME}"
+    UPPERDIR_KPAPP=$( readlink -m "${UPPERDIR_KPAPP}" )
     # the ".unionfs" extension was defined by AppimageKit
-    MNT_MYAPP="/tmp/$(basename "$APPDIR").unionfs/opt/${MYAPP_NAME}"
-    MNT_MYAPP=$( readlink -m "${MNT_MYAPP}" )
+    MNT_KPAPP="/tmp/$(basename "$APPDIR").unionfs/opt/${KPAPP_NAME}"
+    MNT_KPAPP=$( readlink -m "${MNT_KPAPP}" )
 
     LOWERDIR_HOME="/home/$USER/"
     UPPERDIR_HOME="$APPIMAGE_CACHE_DIR/home/public_user"
@@ -75,15 +75,15 @@ function mpPlugin_fusetool_setVar(){
 #   $UID
 #   $APPDIR
 #   $APPIMAGE_CACHE_DIR
-#   $LOWERDIR_MYAPP
-#   $UPPERDIR_MYAPP
-#   $MNT_MYAPP
+#   $LOWERDIR_KPAPP
+#   $UPPERDIR_KPAPP
+#   $MNT_KPAPP
 #   $LOWERDIR_HOME
 #   $UPPERDIR_HOME
 #   $MNT_HOME
 #
 # Export env:
-#   $PID_MYAPP
+#   $PID_KPAPP
 #   $PID_HOME
 #
 # Result:
@@ -91,10 +91,10 @@ function mpPlugin_fusetool_setVar(){
 #   or
 #   Exit.
 function mpPlugin_fusetool_mount(){
-    mkdir -p "$MNT_MYAPP" "$UPPERDIR_MYAPP"
+    mkdir -p "$MNT_KPAPP" "$UPPERDIR_KPAPP"
 
     # TODO: the "use_ino" and "nonempty" option was removed in fuse3.
-    "$UNIONFS_BIN" -o use_ino,auto_unmount,nonempty,uid=$UID -ocow "$UPPERDIR_MYAPP"=RW:"$LOWERDIR_MYAPP"=RO "$MNT_MYAPP" || exit 1
+    "$UNIONFS_BIN" -o use_ino,auto_unmount,nonempty,uid=$UID -ocow "$UPPERDIR_KPAPP"=RW:"$LOWERDIR_KPAPP"=RO "$MNT_KPAPP" || exit 1
     
     mkdir -p "$MNT_HOME" "$UPPERDIR_HOME"
 
@@ -106,7 +106,7 @@ function mpPlugin_fusetool_mount(){
         "$UNIONFS_BIN" -o use_ino,auto_unmount,nonempty,uid=$UID -ocow "$UPPERDIR_HOME"=RW:"$LOWERDIR_HOME"=RO "$MNT_HOME" || exit 1
     fi
     
-    PID_MYAPP="$(pgrep -a unionfs | grep "$MNT_MYAPP" | awk '{print $1}')"
+    PID_KPAPP="$(pgrep -a unionfs | grep "$MNT_KPAPP" | awk '{print $1}')"
     PID_HOME="$(pgrep -a unionfs | grep "$MNT_HOME" | awk '{print $1}')"
 }
 #############################################
@@ -120,22 +120,22 @@ function mpPlugin_fusetool_mount(){
 #     this env variables not empty.
 #   $APPIMAGE_CACHE_DIR
 #     Same reason as above.
-#   $PID_MYAPP
+#   $PID_KPAPP
 #   $PID_HOME
 #
 # Optional env:
-#   $MYAPP_NAME
+#   $KPAPP_NAME
 function mpPlugin_fusetool_unmount(){
-    kill -9 "$PID_MYAPP"
+    kill -9 "$PID_KPAPP"
     kill -9 "$PID_HOME"
     sleep 1
-    umount "/tmp/$(basename "$APPDIR").unionfs/opt/${MYAPP_NAME}"
+    umount "/tmp/$(basename "$APPDIR").unionfs/opt/${KPAPP_NAME}"
     umount "/tmp/$(basename "$APPDIR").unionfs/home/public_user"
     echo "[${FUNCNAME[0]}:] removing /tmp/$(basename "$APPDIR").unionfs"
     rm -rf "/tmp/$(basename "$APPDIR").unionfs"
     # if not clean up unionfs hide files, may encounter some read file error next time.
     echo "[${FUNCNAME[0]}:] removing unionfs hidden files"
-    rm -rf "$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}"/.unionfs* >/dev/null 2>&1
+    rm -rf "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}"/.unionfs* >/dev/null 2>&1
     rm -rf "$APPIMAGE_CACHE_DIR/home/public_user"/.unionfs* >/dev/null 2>&1
 }
 #############################################

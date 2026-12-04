@@ -2,8 +2,8 @@
 
 # AppRun Script version
 # date -u +%s
-MYAPPRUN_VERSION=3.4.2
-export MYAPPRUN_VERSION
+KPAPPRUN_VERSION=3.4.2
+export KPAPPRUN_VERSION
 
 
 # https://docs.appimage.org/packaging-guide/environment-variables.html
@@ -32,7 +32,7 @@ export MYAPPRUN_VERSION
 #############################################
 ## env settings
 SELF=$(readlink -f "$0")
-# moved script from HERE(AppDir) to HERE/opt/${MYAPP_NAME}/myapp_script/, therefore use $APPDIR to replace $HERE
+# moved script from HERE(AppDir) to HERE/opt/${KPAPP_NAME}/kpapp_script/, therefore use $APPDIR to replace $HERE
 HERE=${SELF%/*}
 [[ -z $APPDIR ]] && APPDIR=${SELF%/opt/*}
 
@@ -55,18 +55,18 @@ export QT_PLUGIN_PATH="${APPDIR}/usr/lib/qt4/plugins/:${APPDIR}/usr/lib/i386-lin
 
 # only for code analysis with coc.vim
 source ./core.sh 2>/dev/null
-source ./myapp-debug.sh 2>/dev/null
-source ./myapp-plugin-imageshow.sh 2>/dev/null
-source ./myapp-plugin-wine.sh 2>/dev/null
-source ./myapp-plugin-fusetool.sh 2>/dev/null
-source ./myapp-plugin-exeinfo.sh 2>/dev/null
+source ./kpapp-debug.sh 2>/dev/null
+source ./kpapp-plugin-imageshow.sh 2>/dev/null
+source ./kpapp-plugin-wine.sh 2>/dev/null
+source ./kpapp-plugin-fusetool.sh 2>/dev/null
+source ./kpapp-plugin-exeinfo.sh 2>/dev/null
 
 # actual source
 source "${HERE}"/core.sh
-source "${HERE}"/myapp-debug.sh
-source "${HERE}"/myapp-plugin-imageshow.sh
-source "${HERE}"/myapp-plugin-wine.sh
-source "${HERE}"/myapp-plugin-exeinfo.sh
+source "${HERE}"/kpapp-debug.sh
+source "${HERE}"/kpapp-plugin-imageshow.sh
+source "${HERE}"/kpapp-plugin-wine.sh
+source "${HERE}"/kpapp-plugin-exeinfo.sh
 
 prevent_root
 
@@ -85,20 +85,20 @@ fi
 
 core_handle_param "$@"
 
-if [[ "${MYAPP_FUSE}" == "overlayfs" ]];
+if [[ "${KPAPP_FUSE}" == "overlayfs" ]];
 then
-    source "${HERE}"/myapp-plugin-overlayfs-fuse.sh
-elif [[ "${MYAPP_FUSE}" == "unionfs" ]];
+    source "${HERE}"/kpapp-plugin-overlayfs-fuse.sh
+elif [[ "${KPAPP_FUSE}" == "unionfs" ]];
 then
-    source "${HERE}"/myapp-plugin-unionfs-fuse.sh
+    source "${HERE}"/kpapp-plugin-unionfs-fuse.sh
 else
-    source "${HERE}"/myapp-plugin-fusetool.sh
+    source "${HERE}"/kpapp-plugin-fusetool.sh
 fi
 mpPlugin_fusetool_setBin
 debug_print_env UNIONFS_BIN >&3 2>&4
 
 
-[[ $MYAPPDEBUG -eq 1 ]] && debug_print_env next_parameters
+[[ $KPAPPDEBUG -eq 1 ]] && debug_print_env next_parameters
 # unused option/argument will be passed to wine
 #eval set -- "$next_parameters"
 
@@ -124,11 +124,11 @@ HOME_FAKE="$MNT_HOME"
 
 ##############################################
 ## test runtime env
-[[ $MYAPPDEBUG -eq 1 ]] && debug_print_env APPIMAGE APPDIR OWD ARGV0 0
+[[ $KPAPPDEBUG -eq 1 ]] && debug_print_env APPIMAGE APPDIR OWD ARGV0 0
 ##############################################
 
 wine_set_env
-MYAPPDEBUG_COLOR=1 debug_print_env "APPDIR" "WINEPREFIX"
+KPAPPDEBUG_COLOR=1 debug_print_env "APPDIR" "WINEPREFIX"
 ##############################################
 
 
@@ -161,7 +161,7 @@ fi
 
 mpPlugin_fusetool_mount
 
-MYAPPDEBUG_COLOR=1 debug_print_env "PID_MYAPP" "PID_HOME"
+KPAPPDEBUG_COLOR=1 debug_print_env "PID_KPAPP" "PID_HOME"
 echo "[unionfs:100%] mount unionfs"
 ##############################################
 
@@ -183,7 +183,7 @@ trap preexit SIGHUP SIGINT SIGQUIT SIGTERM
 ##############################################
 
 
-myapp_launch "${next_parameters[@]}"
+kpapp_launch "${next_parameters[@]}"
 
 if [[ ! $EXEINFO_GEN_FLAG -eq 1 ]];
 then

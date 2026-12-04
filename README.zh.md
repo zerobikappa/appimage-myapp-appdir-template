@@ -1,6 +1,6 @@
-# appimage-myapp-appdir-template
+# kpapp-template
 
-[English](https://github.com/zerobikappa/appimage-myapp-appdir-template/blob/main/README.md) - [简体中文](https://github.com/zerobikappa/appimage-myapp-appdir-template/blob/main/README.zh.md)
+[English](https://github.com/zerobikappa/kpapp-template/blob/main/README.md) - [简体中文](https://github.com/zerobikappa/kpapp-template/blob/main/README.zh.md)
 
 这是我自己用的appimage包的启动脚本，专门是用来启动wine游戏的。
 
@@ -11,7 +11,7 @@
 #### 1. 将git仓库克隆到本地
 
 ```bash
-git clone https://github.com/zerobikappa/appimage-myapp-appdir-template
+git clone https://github.com/zerobikappa/kpapp-template
 ```
 
 #### 2. 移除没用的文件
@@ -19,7 +19,7 @@ git clone https://github.com/zerobikappa/appimage-myapp-appdir-template
 有些文件并不需要打包进appimage里，我单独写了一个脚本清除这些文件，直接运行即可。
 
 ```bash
-./appimage-myapp-appdir-template/.remove-appdir-git.sh
+./kpapp-template/.remove-appdir-git.sh
 ```
 
 #### 3. 更新 winetricks 脚本（可选）
@@ -27,8 +27,8 @@ git clone https://github.com/zerobikappa/appimage-myapp-appdir-template
 我下载了 [winetricks](https://github.com/Winetricks/winetricks) 脚本放在了这个仓库里。如果它太旧用不了的话，建议去下载最新的版本。
 
 ```bash
-wget -c "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks" -O appimage-myapp-appdir-template/usr/bin/winetricks
-chmod u+x appimage-myapp-appdir-template/usr/bin/winetricks
+wget -c "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks" -O kpapp-template/usr/bin/winetricks
+chmod u+x kpapp-template/usr/bin/winetricks
 ```
 
 #### 4. 更新 unionfs-fuse（可选）
@@ -38,7 +38,7 @@ chmod u+x appimage-myapp-appdir-template/usr/bin/winetricks
 ```bash
 # 以 Ubuntu 为例
 sudo apt-get install -y unionfs-fuse
-cp -fv /usr/bin/unionfs appimage-myapp-appdir-template/usr/bin
+cp -fv /usr/bin/unionfs kpapp-template/usr/bin
 ```
 
 #### 5. 下载 AppimageTool
@@ -50,19 +50,19 @@ wget -c "https://github.com/AppImage/AppImageKit/releases/download/continuous/ap
 chmod u+x appimagetool.AppImage
 ```
 
-#### 6. 构建 myapp-template.AppImage
+#### 6. 构建 kpapp-template.AppImage
 
 ```bash
-ARCH=x86_64 ./appimagetool.AppImage -n appimage-myapp-appdir-template
-rm -rf appimage-myapp-appdir-template
+ARCH=x86_64 ./appimagetool.AppImage -n kpapp-template
+rm -rf kpapp-template
 ```
 
-现在你得到了一个名为 `myapp-template-x86_64.AppImage` 的可执行文件。
+现在你得到了一个名为 `kpapp-template-x86_64.AppImage` 的可执行文件。
 
 ```bash
 ls
 ###>>>
-myapp-template-x86_64.AppImage
+kpapp-template-x86_64.AppImage
 ```
 
 ---
@@ -87,16 +87,16 @@ sudo apt-get wine
 `$HOME`家目录会被重定向到`appimage名字.cache/home/public_user`目录。 `$XDG_CONFIG_HOME`配置目录会被重定向到`appimage.cache/home/public_user/.config`目录。
 
 ```bash
-./myapp-template-x86_64.AppImage --portable-cache
+./kpapp-template-x86_64.AppImage --portable-cache
 ```
 
-当你运行以上命令后，你会看到在appimage包的同级目录里新建了一个`myapp-template-x86_64.AppImage.cache`目录。
+当你运行以上命令后，你会看到在appimage包的同级目录里新建了一个`kpapp-template-x86_64.AppImage.cache`目录。
 
 ```bash
 ls
 ###>>>
-myapp-template-x86_64.AppImage
-myapp-template-x86_64.AppImage.cache/
+kpapp-template-x86_64.AppImage
+kpapp-template-x86_64.AppImage.cache/
 ```
 
 #### 3. 打开测试 winetricks
@@ -104,23 +104,23 @@ myapp-template-x86_64.AppImage.cache/
 运行以下命令
 
 ```bash
-./myapp-template-x86_64.AppImage -t
+./kpapp-template-x86_64.AppImage -t
 # or
-./myapp-template-x86_64.AppImage --test-winetricks
+./kpapp-template-x86_64.AppImage --test-winetricks
 ```
 
 这个命令会通过启动脚本启动winetricks。同时如果在`appimage名字.cache`目录里没有找到 prefix 容器目录，那么也会新建一个新的wineprefix容器。默认使用64位wine（`WINEARCH=win64`）。如果你要使用32位wine，那就在命令行里加上环境变量`WINEARCH=win32`，如下所示：
 
 ```bash
 ## 默认新建 win64 prefix
-./myapp-template-x86_64.AppImage -t
+./kpapp-template-x86_64.AppImage -t
 # 或者运行
-./myapp-template-x86_64.AppImage --test-winetricks
+./kpapp-template-x86_64.AppImage --test-winetricks
 
 ## 新建 win32 prefix
-WINEARCH=win32 ./myapp-template-x86_64.AppImage -t
+WINEARCH=win32 ./kpapp-template-x86_64.AppImage -t
 # 或者运行
-WINEARCH=win32 ./myapp-template-x86_64.AppImage --test-winetricks
+WINEARCH=win32 ./kpapp-template-x86_64.AppImage --test-winetricks
 ```
 
 `win32`和`win64`容器是分开不同目录的，可以随意调戏随意删除。
@@ -133,15 +133,15 @@ WINEARCH=win32 ./myapp-template-x86_64.AppImage --test-winetricks
 
 ```bash
 ## 安装完游戏后，你可能会看到以下目录
-myapp-template-x86_64.AppImage.cache/usr/share/myapp/drive_d/
-myapp-template-x86_64.AppImage.cache/usr/share/myapp/myapp_prefix/wine.win64/pfx/
-myapp-template-x86_64.AppImage.cache/usr/share/myapp/myapp_prefix/wine.win32/pfx/
+kpapp-template-x86_64.AppImage.cache/usr/share/kpapp/drive_d/
+kpapp-template-x86_64.AppImage.cache/usr/share/kpapp/kpapp_prefix/wine.win64/pfx/
+kpapp-template-x86_64.AppImage.cache/usr/share/kpapp/kpapp_prefix/wine.win32/pfx/
 ```
 
 不同的prefix容器共用一个D盘，如果你想清除prefix容器，只需要将pfx目录删除，然后重新运行：
 
 ```bash
-myapp-template-x86_64.AppImage --test-winetricks
+kpapp-template-x86_64.AppImage --test-winetricks
 ```
 
 就可以重新建立`$WINEPREFIX`了。
@@ -152,17 +152,17 @@ myapp-template-x86_64.AppImage --test-winetricks
 运行以下命令：
 
 ```bash
-myapp-template-x86_64.AppImage --exeinfo-gen
+kpapp-template-x86_64.AppImage --exeinfo-gen
 ```
 
 在打开的对话框里，你可以设定以下参数：
 
 1) 选择启动游戏的 .exe 文件；
-2) 选择这个游戏的存档的存储位置；（这个参数专为单机游戏而设。如果你有这个游戏的**全通关**或**全CG收集**存档，那么可以放置一份存档到appimage包里的`usr/share/myapp/myapp_savedata/`目录，运行时带上`--savedata`选项，脚本会复制这份全通关存档到你设置的游戏存档目录，临时覆盖你原本的存档，让你一进入游戏里就是全通关的状态。这个功能，嗯，懂的都懂。如果你不确认这个游戏是在哪里保存存档的话，可以稍后才设置这个参数）
+2) 选择这个游戏的存档的存储位置；（这个参数专为单机游戏而设。如果你有这个游戏的**全通关**或**全CG收集**存档，那么可以放置一份存档到appimage包里的`usr/share/kpapp/kpapp_savedata/`目录，运行时带上`--savedata`选项，脚本会复制这份全通关存档到你设置的游戏存档目录，临时覆盖你原本的存档，让你一进入游戏里就是全通关的状态。这个功能，嗯，懂的都懂。如果你不确认这个游戏是在哪里保存存档的话，可以稍后才设置这个参数）
 3) 选择这个游戏的语言；（设定这个参数的原因有两个。其一是不同语言的windows系统采用的字符集不同，有些游戏需要用特定语言的字符集打开。其二是有些游戏不同语言的 .exe 文件不一样，例如点击 A.exe 文件是打开英文版游戏，点击另一个 B.exe 文件会打开中文版游戏。至于为什么会有这样的情况，懂的都懂。如果你打包的游戏有其中一种情况，那你就需要设定这项参数。）
 
 最终会生成以下配置文件
-`myapp-template-x86_64.AppImage.cache/usr/share/myapp/myapp_exeinfo/exeinfo_profile`
+`kpapp-template-x86_64.AppImage.cache/usr/share/kpapp/kpapp_exeinfo/exeinfo_profile`
 
 基本不需要你去修改AppRun脚本。
 
@@ -171,7 +171,7 @@ myapp-template-x86_64.AppImage --exeinfo-gen
 生成了 .exe 文件的路径配置信息后，运行以下命令：
 
 ```bash
-./myapp-template-x86_64.AppImage &
+./kpapp-template-x86_64.AppImage &
 ```
 
 这时启动脚本会读取 exeinfo_profile 文件里的配置信息，然后启动游戏。
@@ -184,7 +184,7 @@ myapp-template-x86_64.AppImage --exeinfo-gen
 
 ```bash
 # 从appimage包里释放一份模板
-./myapp-template-x86_64.AppImage --appimage-extract
+./kpapp-template-x86_64.AppImage --appimage-extract
 ```
 
 现在你应该能看到生成了一个`squashfs-root/`目录。
@@ -192,7 +192,7 @@ myapp-template-x86_64.AppImage --exeinfo-gen
 
 ```bash
 mv squashfs-root myproject
-mv myapp-template-x86_64.AppImage.cache myproject.cache	# 这是为了让缓存目录的名字对应上
+mv kpapp-template-x86_64.AppImage.cache myproject.cache	# 这是为了让缓存目录的名字对应上
 mv myproject.cache/* myproject/
 ```
 
@@ -226,8 +226,8 @@ mv myproject.cache/* myproject/
 然后你可能需要修改一下 *.desktop 文件和 *.png 文件：
 
 ```bash
-mv myproject/myapp-template.desktop myproject/游戏的名字.desktop
-mv myproject/myapp-template.png myproject/游戏的名字.png
+mv myproject/kpapp-template.desktop myproject/游戏的名字.desktop
+mv myproject/kpapp-template.png myproject/游戏的名字.png
 # 修改 *.desktop 文件的内容
 vim myproject/游戏的名字.desktop
 ```
@@ -250,26 +250,26 @@ ARCH=x86_64 ./appimagetool.AppImage myproject/
 
 <details>
 
-<summary>1.我真的有必要构建一个myapp-template.AppImage包吗？</summary>
+<summary>1.我真的有必要构建一个kpapp-template.AppImage包吗？</summary>
 
 ——不好意思，真的***完全没必要***。
 
-一开始把干净的模板打包成一个appimage包，只是把这个模板做一个离线备份。之后你只要把myapp-template.AppImage放在你的`$PATH`里，然后运行：
+一开始把干净的模板打包成一个appimage包，只是把这个模板做一个离线备份。之后你只要把kpapp-template.AppImage放在你的`$PATH`里，然后运行：
 
 ```bash
-myapp-template.AppImage --appimage-extract
+kpapp-template.AppImage --appimage-extract
 ```
 
 这样就可以在你的`$PWD`（当前位置）里释放一份干净的模板，相当于新建一个项目目录。
-如果你不构建myapp-template.AppImage，那你完全可以这样做：
+如果你不构建kpapp-template.AppImage，那你完全可以这样做：
 
 ```bash
 # 克隆仓库到本地
-git clone https://github.com/zerobikappa/appimage-myapp-appdir-template
+git clone https://github.com/zerobikappa/kpapp-template
 # 删除不必要的文件
-./appimage-myapp-appdir-template/.remove-appdir-git.sh
+./kpapp-template/.remove-appdir-git.sh
 # 更改你的项目目录的名字
-mv appimage-myapp-appdir-template myproject
+mv kpapp-template myproject
 ```
 
 这样你同样可以得到一份干净的模板。
@@ -299,8 +299,8 @@ mv appimage-myapp-appdir-template myproject
 ```bash
 # 终端的一些输出
 APPDIR=/current/appdir/path/foo
-WINEPREFIX=/tmp/foo.unionfs/usr/share/myapp/myapp_prefix/wine.win64/pfx
-PID_MYAPPSTORGE=1234567
+WINEPREFIX=/tmp/foo.unionfs/usr/share/kpapp/kpapp_prefix/wine.win64/pfx
+PID_KPAPPSTORGE=1234567
 PID_HOMESTORGE=1234568
 (...)
 ```
@@ -309,11 +309,11 @@ PID_HOMESTORGE=1234568
 
 ```bash
 # 强制中止wine进程
-export WINEPREFIX=/tmp/foo.unionfs/usr/share/myapp/myapp_prefix/wine.win64/pfx
+export WINEPREFIX=/tmp/foo.unionfs/usr/share/kpapp/kpapp_prefix/wine.win64/pfx
 wineserver -k
 # 解除unionfs的挂载
-export PID_MYAPPSTORGE=1234567
-kill -9 $PID_MYAPPSTORGE
+export PID_KPAPPSTORGE=1234567
+kill -9 $PID_KPAPPSTORGE
 export PID_HOMESTORGE=1234568
 kill -9 $PID_HOMESTORGE
 ```
@@ -355,15 +355,15 @@ myproject/AppRun --test-winetricks
 # 文件列表
 myproject/
 myproject.cache/
-myproject.cache/usr/share/myapp/myapp_prefix/wine.win64/pfx/system.reg
-myproject.cache/usr/share/myapp/myapp_prefix/wine.win64/pfx/user.reg
-myproject.cache/usr/share/myapp/myapp_prefix/wine.win64/pfx/userdef.reg
+myproject.cache/usr/share/kpapp/kpapp_prefix/wine.win64/pfx/system.reg
+myproject.cache/usr/share/kpapp/kpapp_prefix/wine.win64/pfx/user.reg
+myproject.cache/usr/share/kpapp/kpapp_prefix/wine.win64/pfx/userdef.reg
 ```
 
 备份这些注册表存档：
 
 ```bash
-cp myproject.cache/usr/share/myapp/myapp_prefix/wine.win64/pfx/{system.reg,user.reg,userdef.reg} .
+cp myproject.cache/usr/share/kpapp/kpapp_prefix/wine.win64/pfx/{system.reg,user.reg,userdef.reg} .
 mv system.reg system.reg1
 mv user.reg user.reg1
 mv userdef.reg userdef.reg1
@@ -385,7 +385,7 @@ userdef.reg2
 
 你可以用diff、vimdiff等工具，对照出软件安装前后新增了那些注册表。然后……再次打开winetricks，进入注册表工具导出那些注册表。请务必使用winetricks里的注册表工具导出注册表，而不是单纯地使用文本编辑器复制粘贴。否则导出的注册表文字编码不对的话是没办法正常生效的。另外，也不是所有的新增注册表都是由安装软件产生的。一些字体相关的注册表，或者一些音频相关的注册表（例如MMDevice）就是wine本身更新产生的注册表，这些与游戏软件不相关的注册表是每次启动wine的时候都会自动更新的，不需要打包进去。
 
-假如你已经导出了一个注册表补丁「patch.reg」文件（名字不重要，但后缀必须为「.reg」），将该文件放入我设定的补丁目录里`myproject/usr/share/myapp/myapp_patch_reg/`。这样每次启动游戏时启动脚本就会自动将注册表补丁导入到prefix里。如此一来就不用把prefix也打包进appimage里了。
+假如你已经导出了一个注册表补丁「patch.reg」文件（名字不重要，但后缀必须为「.reg」），将该文件放入我设定的补丁目录里`myproject/usr/share/kpapp/kpapp_patch_reg/`。这样每次启动游戏时启动脚本就会自动将注册表补丁导入到prefix里。如此一来就不用把prefix也打包进appimage里了。
 
 </details>
 

@@ -3,11 +3,11 @@
 Version=1.0
 Type=Application
 
-Name=myapp-template
+Name=kpapp-template
 Comment=appimage appdir template
 Categories=Development;Building;
 
-Icon=myapp-template
-# AppRun script will exec AppDir/usr/bin/myapp
-Exec=myapp
+Icon=kpapp-template
+# AppRun script will exec AppDir/usr/bin/kpapp
+Exec=kpapp
 Terminal=false

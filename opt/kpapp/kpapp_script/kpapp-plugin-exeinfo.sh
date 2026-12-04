@@ -2,17 +2,17 @@
 
 ##############################################
 ## Bash source setting
-if [[ $MYAPP_PLUGIN_EXEINFO_SOURCED -eq 1 ]];
+if [[ $KPAPP_PLUGIN_EXEINFO_SOURCED -eq 1 ]];
 then
     return
 else
-    MYAPP_PLUGIN_EXEINFO_SOURCED=1
-    export MYAPP_PLUGIN_EXEINFO_SOURCED
+    KPAPP_PLUGIN_EXEINFO_SOURCED=1
+    export KPAPP_PLUGIN_EXEINFO_SOURCED
 fi
 
 
 # only for code analysis with coc.vim
-source ./myapp-debug.sh 2>/dev/null
+source ./kpapp-debug.sh 2>/dev/null
 ##############################################
 
 
@@ -21,21 +21,21 @@ source ./myapp-debug.sh 2>/dev/null
 function exeinfo_test_env(){
     # these env should be passed to this script
     cat << EOF
-[myapp-exeinfo-plugin-gen]: test env
+[kpapp-exeinfo-plugin-gen]: test env
 required:
 APPDIR=$APPDIR
 APPIMAGE_CACHE_DIR=$APPIMAGE_CACHE_DIR
 EXEINFO_GEN_METHOD=$EXEINFO_GEN_METHOD
 
 optional:
-MYAPPDEBUG=$MYAPPDEBUG
+KPAPPDEBUG=$KPAPPDEBUG
 EXE_LDIR=$EXE_LDIR
 EXE_WROOT=$EXE_WROOT
 EXE_WDIR=$EXE_WDIR
 EXENAME=$EXENAME
 SAVEDATA_IN_HOME=$SAVEDATA_IN_HOME
 SAVEDATA_DIR=$SAVEDATA_DIR
-MYAPPLANG=$MYAPPLANG
+KPAPPLANG=$KPAPPLANG
 EOF
 }
 ##############################################
@@ -234,7 +234,7 @@ function exeinfo_convert_xdg_path(){
 #   $APPDIR
 #
 # Optional env:
-#   $MYAPP_NAME
+#   $KPAPP_NAME
 #
 # Export env:
 #   $EXE_LDIR
@@ -253,28 +253,28 @@ function exeinfo_convert_xdg_path(){
 #       linux $HOME.
 #   $SAVEDATA_DIR
 #       savedata path(linux format path).
-#   $MYAPPLANG
+#   $KPAPPLANG
 #       LANG env variable for this game.
 function exeinfo_load_file(){
     unset EXEINFO_CURRENT_PROFILE
-    if [[ -f "${APPIMAGE_CACHE_DIR}/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile.$LANG" ]];
+    if [[ -f "${APPIMAGE_CACHE_DIR}/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile.$LANG" ]];
     then
-        EXEINFO_CURRENT_PROFILE="${APPIMAGE_CACHE_DIR}/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile.$LANG"
-    elif [[ -f "${APPDIR}/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile.$LANG" ]];
+        EXEINFO_CURRENT_PROFILE="${APPIMAGE_CACHE_DIR}/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile.$LANG"
+    elif [[ -f "${APPDIR}/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile.$LANG" ]];
     then
-        EXEINFO_CURRENT_PROFILE="${APPDIR}/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile.$LANG"
-    elif [[ -f "${APPIMAGE_CACHE_DIR}/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile" ]];
+        EXEINFO_CURRENT_PROFILE="${APPDIR}/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile.$LANG"
+    elif [[ -f "${APPIMAGE_CACHE_DIR}/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile" ]];
     then
-        EXEINFO_CURRENT_PROFILE="${APPIMAGE_CACHE_DIR}/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile"
-    elif [[ -f "${APPDIR}/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile" ]];
+        EXEINFO_CURRENT_PROFILE="${APPIMAGE_CACHE_DIR}/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile"
+    elif [[ -f "${APPDIR}/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile" ]];
     then
-        EXEINFO_CURRENT_PROFILE="${APPDIR}/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile"
+        EXEINFO_CURRENT_PROFILE="${APPDIR}/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile"
     else
         echo "cannot find exeinfo_profile for your LANG:$LANG"
         echo "also cannot find default exeinfo_profile"
         return
     fi
-    # remove duplicate '/' in the result path in case ${MYAPP_NAME} is empty value.
+    # remove duplicate '/' in the result path in case ${KPAPP_NAME} is empty value.
     #EXEINFO_CURRENT_PROFILE=$(readlink -m "$EXEINFO_CURRENT_PROFILE")
 
     # only for test
@@ -297,12 +297,12 @@ function exeinfo_load_file(){
 #   $TEMP_EXENAME
 #   $TEMP_SAVEDATA_IN_HOME
 #   $TEMP_SAVEDATA_DIR
-#   $TEMP_MYAPPLANG
+#   $TEMP_KPAPPLANG
 function exeinfo_load_temp(){
     [[ -z "$EXEINFO_CURRENT_PROFILE" ]] && exeinfo_load_file
     if [[ -n "$EXEINFO_CURRENT_PROFILE" ]];
     then
-        for i in "EXE_LDIR" "EXE_WROOT" "EXE_WDIR" "EXENAME" "SAVEDATA_IN_HOME" "SAVEDATA_DIR" "MYAPPLANG"
+        for i in "EXE_LDIR" "EXE_WROOT" "EXE_WDIR" "EXENAME" "SAVEDATA_IN_HOME" "SAVEDATA_DIR" "KPAPPLANG"
         do
             eval TEMP_$i=\'$(grep '^[[:blank:]]*[^[:blank:]#]' "$EXEINFO_CURRENT_PROFILE" | grep "$i" | sed 's/^[^=]*//' | sed 's/=//' | sed 's/"//g' )\'
         done
@@ -314,7 +314,7 @@ function exeinfo_load_temp(){
         TEMP_EXENAME=""
         TEMP_SAVEDATA_IN_HOME=""
         TEMP_SAVEDATA_DIR=""
-        TEMP_MYAPPLANG=""
+        TEMP_KPAPPLANG=""
     fi
 
     # NOTUSED: it would output wrong result if they include other
@@ -325,7 +325,7 @@ function exeinfo_load_temp(){
     #TEMP_EXENAME=$EXENAME
     #TEMP_SAVEDATA_IN_HOME=$SAVEDATA_IN_HOME
     #TEMP_SAVEDATA_DIR=$SAVEDATA_DIR
-    #TEMP_MYAPPLANG=$MYAPPLANG
+    #TEMP_KPAPPLANG=$KPAPPLANG
 }
 ##############################################
 
@@ -402,14 +402,14 @@ function exeinfo_test_gui(){
 #     $TEMP_EXENAME
 #     $TEMP_SAVEDATA_IN_HOME
 #     $TEMP_SAVEDATA_DIR
-#     $TEMP_MYAPPLANG
+#     $TEMP_KPAPPLANG
 function exeinfo_main_menu(){
     if [[ $EXEINFO_GEN_METHOD == "kdialog" ]];
     then
         MENU_SELECT_ITEM=$(kdialog --geometry 800x600 --title "exe info setting" --menu "select one of items to go" \
             1 "1. set exe file location($TEMP_EXENAME)" \
             2 "2. set savedata directory location($TEMP_SAVEDATA_DIR)" \
-            3 "3. set \$LANG for this game($TEMP_MYAPPLANG)" \
+            3 "3. set \$LANG for this game($TEMP_KPAPPLANG)" \
             4 "4. ***write into exeinfo_profile" \
             5 "5. ***cancel and exit without saving into exeinfo_profile" \
             --ok-label "go" --cancel-label "close")
@@ -425,7 +425,7 @@ function exeinfo_main_menu(){
             --column="item" --column="action" \
             "1" "set exe file location($TEMP_EXENAME)" \
             "2" "set savedata directory location($TEMP_SAVEDATA_DIR)" \
-            "3" "set \$LANG for this game($TEMP_MYAPPLANG)" \
+            "3" "set \$LANG for this game($TEMP_KPAPPLANG)" \
             "4" "***write into exeinfo_profile" \
             "5" "***cancel and exit without saving into exeinfo_profile")
         # result:
@@ -439,7 +439,7 @@ function exeinfo_main_menu(){
 ##################################################
   selected EXENAME=$TEMP_EXENAME
   selected SAVEDATA_DIR=$TEMP_SAVEDATA_DIR
-  selected MYAPPLANG=$TEMP_MYAPPLANG
+  selected KPAPPLANG=$TEMP_KPAPPLANG
 ##################################################
   please select one of below items:
   1. set .exe file location
@@ -475,7 +475,7 @@ EOF
 #   $APPDIR
 #
 # Optional env:
-#   $MYAPP_NAME:
+#   $KPAPP_NAME:
 #       project name of this app project.
 #
 # Export env:
@@ -492,7 +492,7 @@ function exeinfo_exe_location(){
     local RETURN_STATUS
     if [[ $EXEINFO_GEN_METHOD == "kdialog" ]];
     then
-        TEMP_FILENAME=$(readlink -m "${APPIMAGE_CACHE_DIR}/opt/${MYAPP_NAME}")
+        TEMP_FILENAME=$(readlink -m "${APPIMAGE_CACHE_DIR}/opt/${KPAPP_NAME}")
         TEMP_EXEPATH="$(kdialog --geometry 800x600 --title "select the .exe file" --getopenfilename "$TEMP_FILENAME" )"
         RETURN_STATUS="$?"
     elif [[ $EXEINFO_GEN_METHOD == "zenity" ]];
@@ -507,9 +507,9 @@ function exeinfo_exe_location(){
         echo "##################################################"
         echo "  select .exe file location(use <tab> key for prompt)"
         echo "  it should be under"
-        echo "  (cache dir:) $APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}/myapp/"
+        echo "  (cache dir:) $APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp/"
         echo "  or"
-        echo "  (app dir:) ${APPDIR}/opt/${MYAPP_NAME}/myapp/"
+        echo "  (app dir:) ${APPDIR}/opt/${KPAPP_NAME}/kpapp/"
         echo "##################################################"
         echo ""
         read -e -p "input .exe file path: " -i "$APPIMAGE_CACHE_DIR" TEMP_EXEPATH
@@ -537,14 +537,14 @@ function exeinfo_exe_location(){
     if [[ $RETURN_STATUS -eq 0 && -n $TEMP_EXEPATH ]];
     then
         # check if .exe file in appdir or in appdir.cache
-        if [[ "${TEMP_EXEPATH#"$(readlink -f "$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}")"}" != "$TEMP_EXEPATH" ]];
+        if [[ "${TEMP_EXEPATH#"$(readlink -f "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}")"}" != "$TEMP_EXEPATH" ]];
         then
             # .exe file in AppDir.cache or in *.appimage.cache directory
-            TEMP_EXE_LROOT=$(readlink -f "${APPIMAGE_CACHE_DIR}/opt/${MYAPP_NAME}")
-        elif [[ "${TEMP_EXEPATH#"$(readlink -f "$APPDIR/opt/${MYAPP_NAME}")"}" != "$TEMP_EXEPATH" ]];
+            TEMP_EXE_LROOT=$(readlink -f "${APPIMAGE_CACHE_DIR}/opt/${KPAPP_NAME}")
+        elif [[ "${TEMP_EXEPATH#"$(readlink -f "$APPDIR/opt/${KPAPP_NAME}")"}" != "$TEMP_EXEPATH" ]];
         then
             # .exe file in AppDir, running AppRun directly from AppDir at this moment.
-            TEMP_EXE_LROOT=$(readlink -f "$APPDIR/opt/${MYAPP_NAME}")
+            TEMP_EXE_LROOT=$(readlink -f "$APPDIR/opt/${KPAPP_NAME}")
         else
             [[ $EXEINFO_GEN_METHOD == "kdialog" ]] && kdialog --error "you selected *.exe file outside of appimage dir."
             [[ $EXEINFO_GEN_METHOD == "zenity" ]] && zenity --width=300 --height=100 --error --text="you selected *.exe file outside of appimage dir."
@@ -564,13 +564,13 @@ function exeinfo_exe_location(){
             case "$(basename "$TEMP")" in
                 drive_d)
                     export TEMP_EXE_WROOT="d"
-                    #EXE_WDIR=$(apprun_realpath "$MNT_MYAPP/drive_d" "$(dirname $TEMP_EXEPATH)")
+                    #EXE_WDIR=$(apprun_realpath "$MNT_KPAPP/drive_d" "$(dirname $TEMP_EXEPATH)")
                     TEMP_EXE_WDIR="$TEMP_END"
                     break
                     ;;
                 drive_c)
                     export TEMP_EXE_WROOT="c"
-                    #EXE_WDIR=$(apprun_realpath "$MNT_MYAPP/$WINEARCH/drive_c" "$(dirname $TEMP_EXEPATH)")
+                    #EXE_WDIR=$(apprun_realpath "$MNT_KPAPP/$WINEARCH/drive_c" "$(dirname $TEMP_EXEPATH)")
                     TEMP_EXE_WDIR="$TEMP_END"
                     break
                     ;;
@@ -615,16 +615,16 @@ function exeinfo_savedata_location(){
     local RETURN_STATUS
     local TEMP_SAVEDATAPATH
     local TEMP_SAVEDATAPATH_REAL
-    local TEMP_APPIMAGE_CACHE_DIR_TO_MYAPP
-    local TEMP_APPDIR_TO_MYAPP
+    local TEMP_APPIMAGE_CACHE_DIR_TO_KPAPP
+    local TEMP_APPDIR_TO_KPAPP
 
     if [[ $EXEINFO_GEN_METHOD == "kdialog" ]];
     then
-        TEMP_SAVEDATAPATH=$(kdialog --geometry 800x600 --title "select the directory where to save the savedata files" --getexistingdirectory "$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}" )
+        TEMP_SAVEDATAPATH=$(kdialog --geometry 800x600 --title "select the directory where to save the savedata files" --getexistingdirectory "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}" )
         RETURN_STATUS="$?"
     elif [[ $EXEINFO_GEN_METHOD == "zenity" ]];
     then
-        TEMP_SAVEDATAPATH="$(zenity --width=800 --height=600 --file-selection --directory --title="select the directory where to save the savedata files" --filename="$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}" )"
+        TEMP_SAVEDATAPATH="$(zenity --width=800 --height=600 --file-selection --directory --title="select the directory where to save the savedata files" --filename="$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}" )"
         RETURN_STATUS="$?"
     else
         clear
@@ -634,9 +634,9 @@ function exeinfo_savedata_location(){
         echo "##################################################"
         echo "  select savedata directory location(use <tab> key for prompt)"
         echo "  it should be under:"
-        echo "  (game folder under cache dir:) ${APPIMAGE_CACHE_DIR}/opt/${MYAPP_NAME}/"
+        echo "  (game folder under cache dir:) ${APPIMAGE_CACHE_DIR}/opt/${KPAPP_NAME}/"
         echo "  or"
-        echo "  (game folder under app dir:) ${APPDIR}/opt/${MYAPP_NAME}/"
+        echo "  (game folder under app dir:) ${APPDIR}/opt/${KPAPP_NAME}/"
         echo "  or"
         echo "  (fake home:) ${HOME_FAKE}"
         echo "##################################################"
@@ -663,18 +663,18 @@ function exeinfo_savedata_location(){
     # As a result, it failed to match $HOME_FAKE with $TEMP_SAVEDATAPATH. 
     # As a workaround, I separate $TEMP_SAVEDATAPATH and $TEMP_SAVEDATAPATH_REAL
     TEMP_SAVEDATAPATH_REAL="$(readlink -f "$TEMP_SAVEDATAPATH")"
-    TEMP_APPIMAGE_CACHE_DIR_TO_MYAPP="$(readlink -f "${APPIMAGE_CACHE_DIR}/opt/${MYAPP_NAME}")"
-    TEMP_APPDIR_TO_MYAPP="$(readlink -f "${APPDIR}/opt/${MYAPP_NAME}")"
+    TEMP_APPIMAGE_CACHE_DIR_TO_KPAPP="$(readlink -f "${APPIMAGE_CACHE_DIR}/opt/${KPAPP_NAME}")"
+    TEMP_APPDIR_TO_KPAPP="$(readlink -f "${APPDIR}/opt/${KPAPP_NAME}")"
     if [[ $RETURN_STATUS -eq 0 && -n $TEMP_SAVEDATAPATH ]];
     then
-        if [[ "${TEMP_SAVEDATAPATH_REAL#"${TEMP_APPIMAGE_CACHE_DIR_TO_MYAPP}"}" != "$TEMP_SAVEDATAPATH_REAL" ]];
+        if [[ "${TEMP_SAVEDATAPATH_REAL#"${TEMP_APPIMAGE_CACHE_DIR_TO_KPAPP}"}" != "$TEMP_SAVEDATAPATH_REAL" ]];
         then
             TEMP_SAVEDATA_IN_HOME=0
-            TEMP_SAVEDATA_DIR='${MNT_MYAPP}/'"$(apprun_realpath "$TEMP_APPIMAGE_CACHE_DIR_TO_MYAPP" "$TEMP_SAVEDATAPATH_REAL")"
-        elif [[ "${TEMP_SAVEDATAPATH_REAL#"${TEMP_APPDIR_TO_MYAPP}"}" != "$TEMP_SAVEDATAPATH_REAL" ]];
+            TEMP_SAVEDATA_DIR='${MNT_KPAPP}/'"$(apprun_realpath "$TEMP_APPIMAGE_CACHE_DIR_TO_KPAPP" "$TEMP_SAVEDATAPATH_REAL")"
+        elif [[ "${TEMP_SAVEDATAPATH_REAL#"${TEMP_APPDIR_TO_KPAPP}"}" != "$TEMP_SAVEDATAPATH_REAL" ]];
         then
             TEMP_SAVEDATA_IN_HOME=0
-            TEMP_SAVEDATA_DIR='${MNT_MYAPP}/'"$(apprun_realpath "$TEMP_APPDIR_TO_MYAPP" "$TEMP_SAVEDATAPATH_REAL")"
+            TEMP_SAVEDATA_DIR='${MNT_KPAPP}/'"$(apprun_realpath "$TEMP_APPDIR_TO_KPAPP" "$TEMP_SAVEDATAPATH_REAL")"
         elif [[ "${TEMP_SAVEDATAPATH%/home/public_user/*}" != "$TEMP_SAVEDATAPATH" ]];
         then
             TEMP_SAVEDATA_IN_HOME=1
@@ -698,20 +698,20 @@ function exeinfo_savedata_location(){
     unset RETURN_STATUS
     unset TEMP_SAVEDATAPATH
     unset TEMP_SAVEDATAPATH_REAL
-    unset TEMP_APPIMAGE_CACHE_DIR_TO_MYAPP
-    unset TEMP_APPDIR_TO_MYAPP
+    unset TEMP_APPIMAGE_CACHE_DIR_TO_KPAPP
+    unset TEMP_APPDIR_TO_KPAPP
 }
 ##############################################
 
 
 ##############################################
 ## Select language env variable for exeinfo,
-## then save the result into $TEMP_MYAPPLANG
+## then save the result into $TEMP_KPAPPLANG
 # Required env:
 #   $EXEINFO_GEN_METHOD
 #
 # Export env:
-#   $TEMP_MYAPPLANG
+#   $TEMP_KPAPPLANG
 function exeinfo_locale(){
     local TEMP_LANG
     local RETURN_STATUS
@@ -762,7 +762,7 @@ please use locale-gen to generate locale setting first.\n" \
         echo "  please use locale-gen to generate locale setting first."
         echo "##################################################"
         echo ""
-        read -p "set MYAPPLANG=: " -i "$LANG" TEMP_LANG
+        read -p "set KPAPPLANG=: " -i "$LANG" TEMP_LANG
         RETURN_STATUS="$?"
     fi
 
@@ -771,10 +771,10 @@ please use locale-gen to generate locale setting first.\n" \
     then
         if (localectl list-locales| grep "$TEMP_LANG" -x --quiet 2>/dev/null );
         then
-            TEMP_MYAPPLANG=$TEMP_LANG
+            TEMP_KPAPPLANG=$TEMP_LANG
         else    
             echo "########################################"
-            echo "ERROR: unsupport MYAPPLANG: $TEMP_LANG" >&2
+            echo "ERROR: unsupport KPAPPLANG: $TEMP_LANG" >&2
             echo "########################################"
             echo ""
         fi
@@ -795,14 +795,14 @@ please use locale-gen to generate locale setting first.\n" \
 #   $EXENAME
 #   $SAVEDATA_IN_HOME
 #   $SAVEDATA_DIR
-#   $MYAPPLANG
+#   $KPAPPLANG
 #   $TEMP_EXE_LDIR
 #   $TEMP_EXE_WROOT
 #   $TEMP_EXE_WDIR
 #   $TEMP_EXENAME
 #   $TEMP_SAVEDATA_IN_HOME
 #   $TEMP_SAVEDATA_DIR
-#   $TEMP_MYAPPLANG
+#   $TEMP_KPAPPLANG
 #
 # Export env:
 #   $EXIT_MAIN_MENU
@@ -824,7 +824,7 @@ EXE_WDIR=\"$EXE_WDIR\"
 EXENAME=\"$EXENAME\"
 SAVEDATA_IN_HOME=\"$SAVEDATA_IN_HOME\"
 SAVEDATA_DIR=\"$SAVEDATA_DIR\"
-MYAPPLANG=\"$MYAPPLANG\"
+KPAPPLANG=\"$KPAPPLANG\"
 
 new:
 EXE_LDIR=\"$TEMP_EXE_LDIR\"
@@ -833,7 +833,7 @@ EXE_WDIR=\"$TEMP_EXE_WDIR\"
 EXENAME=\"$TEMP_EXENAME\"
 SAVEDATA_IN_HOME=\"$TEMP_SAVEDATA_IN_HOME\"
 SAVEDATA_DIR=\"$TEMP_SAVEDATA_DIR\"
-MYAPPLANG=\"$TEMP_MYAPPLANG\"
+KPAPPLANG=\"$TEMP_KPAPPLANG\"
 
 write into exeinfo_profile?
 "
@@ -849,7 +849,7 @@ EXE_WDIR=\"$EXE_WDIR\"\n \
 EXENAME=\"$EXENAME\"\n \
 SAVEDATA_IN_HOME=\"$SAVEDATA_IN_HOME\"\n \
 SAVEDATA_DIR=\"$SAVEDATA_DIR\"\n \
-MYAPPLANG=\"$MYAPPLANG\"\n \
+KPAPPLANG=\"$KPAPPLANG\"\n \
 \n \
 new:\n \
 EXE_LDIR=\"$TEMP_EXE_LDIR\"\n \
@@ -858,7 +858,7 @@ EXE_WDIR=\"$TEMP_EXE_WDIR\"\n \
 EXENAME=\"$TEMP_EXENAME\"\n \
 SAVEDATA_IN_HOME=\"$TEMP_SAVEDATA_IN_HOME\"\n \
 SAVEDATA_DIR=\"$TEMP_SAVEDATA_DIR\"\n \
-MYAPPLANG=\"$TEMP_MYAPPLANG\"\n \
+KPAPPLANG=\"$TEMP_KPAPPLANG\"\n \
 \n \
 write into exeinfo_profile?\n"
         RETURN_NUMBER=$?
@@ -874,7 +874,7 @@ EXE_WDIR="$EXE_WDIR"
 EXENAME="$EXENAME"
 SAVEDATA_IN_HOME="$SAVEDATA_IN_HOME"
 SAVEDATA_DIR="$SAVEDATA_DIR"
-MYAPPLANG="$MYAPPLANG"
+KPAPPLANG="$KPAPPLANG"
 
 new:
 EXE_LDIR="$TEMP_EXE_LDIR"
@@ -883,7 +883,7 @@ EXE_WDIR="$TEMP_EXE_WDIR"
 EXENAME="$TEMP_EXENAME"
 SAVEDATA_IN_HOME="$TEMP_SAVEDATA_IN_HOME"
 SAVEDATA_DIR="$TEMP_SAVEDATA_DIR"
-MYAPPLANG="$TEMP_MYAPPLANG"
+KPAPPLANG="$TEMP_KPAPPLANG"
 
 EOF
             read -p "write into exeinfo_profile?(y/n): " RETURN_NUMBER
@@ -910,21 +910,21 @@ EOF
         clear
         return
     fi
-    mkdir -p "$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}/myapp_exeinfo"
-    cat << EOF > "$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile"
+    mkdir -p "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo"
+    cat << EOF > "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile"
 EXE_LDIR="$TEMP_EXE_LDIR"
 EXE_WROOT="$TEMP_EXE_WROOT"
 EXE_WDIR="$TEMP_EXE_WDIR"
 EXENAME="$TEMP_EXENAME"
 SAVEDATA_IN_HOME="$TEMP_SAVEDATA_IN_HOME"
 SAVEDATA_DIR="$TEMP_SAVEDATA_DIR"
-MYAPPLANG="$TEMP_MYAPPLANG"
+KPAPPLANG="$TEMP_KPAPPLANG"
 EOF
-    echo "saved into $APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile"
-    if [[ -n "$TEMP_MYAPPLANG" ]];
+    echo "saved into $APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile"
+    if [[ -n "$TEMP_KPAPPLANG" ]];
     then
-        cat "$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile" > "$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile.$TEMP_MYAPPLANG"
-        echo "saved into $APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}/myapp_exeinfo/exeinfo_profile.$TEMP_MYAPPLANG"
+        cat "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile" > "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile.$TEMP_KPAPPLANG"
+        echo "saved into $APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile.$TEMP_KPAPPLANG"
     fi
     EXIT_MAIN_MENU=1
 
@@ -1025,7 +1025,7 @@ function exeinfo_main(){
     unset MENU_SELECT_ITEM
 }
 
-[[ "$0" == "${BASH_SOURCE[0]}" && $MYAPPDEBUG -eq 1 ]] && exeinfo_test_env
+[[ "$0" == "${BASH_SOURCE[0]}" && $KPAPPDEBUG -eq 1 ]] && exeinfo_test_env
 if [[ "$0" == "${BASH_SOURCE[0]}" ]];
 then
     [[ -n "$APPDIR" ]] || echo "[$(basename "${BASH_SOURCE[0]}")] required \$APPDIR but it was not set" >&2
