@@ -111,11 +111,20 @@ EOF
 ## print version message of the appimage file.
 # required env:
 #     $KPAPPRUN_VERSION: kpapp script version.
+#     $HERE
 #     $APPDIR
 function print_version(){
 
     imageshow_test_terminal
     imageshow_show_coverimage
+
+    if [[ -f "$HERE"/../kpapp_exeinfo/exeinfo_description."$LANG" ]];
+    then
+        cat "$HERE"/../kpapp_exeinfo/exeinfo_description."$LANG"
+    elif [[ -f "$HERE"/../kpapp_exeinfo/exeinfo_description ]];
+    then
+        cat "$HERE"/../kpapp_exeinfo/exeinfo_description
+    fi
 
     if [[ -d $APPIMAGE ]];
     then
@@ -132,7 +141,7 @@ function print_version(){
     # Prevent using $KPAPP_NAME, because user may input this env variable in commandline.
     # Guess KPAPP_NAME value from the path of exeinfo_profile.
     #
-    # TODO: if installed game into /opt, this command cannot function correctly, need to create a function to pre-handle $KPAPP_NAME.
+    # TODO: if installed game into /opt, this command cannot function correctly, need to use relative path to $HERE to locate the files.
     local READ_KPAPP_NAME
     READ_KPAPP_NAME="$(find "${APPDIR}/opt" -name "exeinfo_profile" | grep "kpapp_exeinfo")"
     READ_KPAPP_NAME="${READ_KPAPP_NAME%/kpapp_exeinfo/exeinfo_profile}"
@@ -150,32 +159,32 @@ function print_version(){
     [[ -z $KPAPPLANG ]] && KPAPPLANG="(not set default language)"
     cat << EOF
 
-  ***Application Info***
-  AppRun script version: $KPAPPRUN_VERSION
-  .exe name: $EXENAME
-  application name: $APPLICATION_NAME
-  application description: $APPLICATION_DESCRIPTION
-  optional language:
-      LANG=$KPAPPLANG(default)
+***Application Info***
+AppRun script version: $KPAPPRUN_VERSION
+.exe name: $EXENAME
+application name: $APPLICATION_NAME
+application description: $APPLICATION_DESCRIPTION
+optional language:
+    LANG=$KPAPPLANG(default)
 EOF
 
-# Only detect exeinfo_profile under $APPDIR. 
-# exeinfo_profile under $APPIMAGE_CACHE_DIR was ignored.
-if [[ -n "$READ_KPAPP_NAME" ]];
-then
-    find "$(readlink -m "${APPDIR}/opt/${READ_KPAPP_NAME}/kpapp_exeinfo")" -mindepth 1 -maxdepth 1 -name "exeinfo_profile.*" -print0 | sort -z | while read -d $'\0' OPTIONAL_EXEINFO_PROFILE;
-        do
-            local TEMP_KEY_WORD
-            TEMP_KEY_WORD="$(cat "$OPTIONAL_EXEINFO_PROFILE" | grep '^[[:blank:]]*[^[:blank:]#]' | grep "KPAPPLANG=")"
-            TEMP_KEY_WORD="${TEMP_KEY_WORD#*'KPAPPLANG='}"
-            TEMP_KEY_WORD="${TEMP_KEY_WORD##\"}"
-            TEMP_KEY_WORD="${TEMP_KEY_WORD%%\"}"
-            [[ -z "$TEMP_KEY_WORD" ]] && continue
-            echo '      LANG='"$TEMP_KEY_WORD"
-        done
-fi
-unset TEMP_KEY_WORD
-echo ""
+    # Only detect exeinfo_profile under $APPDIR. 
+    # exeinfo_profile under $APPIMAGE_CACHE_DIR was ignored.
+    if [[ -n "$READ_KPAPP_NAME" ]];
+    then
+        find "$(readlink -m "${APPDIR}/opt/${READ_KPAPP_NAME}/kpapp_exeinfo")" -mindepth 1 -maxdepth 1 -name "exeinfo_profile.*" -print0 | sort -z | while read -d $'\0' OPTIONAL_EXEINFO_PROFILE;
+            do
+                local TEMP_KEY_WORD
+                TEMP_KEY_WORD="$(cat "$OPTIONAL_EXEINFO_PROFILE" | grep '^[[:blank:]]*[^[:blank:]#]' | grep "KPAPPLANG=")"
+                TEMP_KEY_WORD="${TEMP_KEY_WORD#*'KPAPPLANG='}"
+                TEMP_KEY_WORD="${TEMP_KEY_WORD##\"}"
+                TEMP_KEY_WORD="${TEMP_KEY_WORD%%\"}"
+                [[ -z "$TEMP_KEY_WORD" ]] && continue
+                echo '      LANG='"$TEMP_KEY_WORD"
+            done
+    fi
+    unset TEMP_KEY_WORD
+    echo ""
 }
 ##############################################
 
