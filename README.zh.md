@@ -1,6 +1,6 @@
-# appimage-kpapp-appdir-template
+# kpapp-template
 
-[English](https://github.com/zerobikappa/appimage-kpapp-appdir-template/blob/main/README.md) - [简体中文](https://github.com/zerobikappa/appimage-kpapp-appdir-template/blob/main/README.zh.md)
+[English](https://github.com/zerobikappa/kpapp-template/blob/main/README.md) - [简体中文](https://github.com/zerobikappa/kpapp-template/blob/main/README.zh.md)
 
 这是我自己用的appimage包的启动脚本，专门是用来启动wine游戏的。
 
@@ -11,7 +11,7 @@
 #### 1. 将git仓库克隆到本地
 
 ```bash
-git clone https://github.com/zerobikappa/appimage-kpapp-appdir-template
+git clone https://github.com/zerobikappa/kpapp-template
 ```
 
 #### 2. 移除没用的文件
@@ -19,7 +19,7 @@ git clone https://github.com/zerobikappa/appimage-kpapp-appdir-template
 有些文件并不需要打包进appimage里，我单独写了一个脚本清除这些文件，直接运行即可。
 
 ```bash
-./appimage-kpapp-appdir-template/.remove-appdir-git.sh
+./kpapp-template/.remove-appdir-git.sh
 ```
 
 #### 3. 更新 winetricks 脚本（可选）
@@ -27,8 +27,8 @@ git clone https://github.com/zerobikappa/appimage-kpapp-appdir-template
 我下载了 [winetricks](https://github.com/Winetricks/winetricks) 脚本放在了这个仓库里。如果它太旧用不了的话，建议去下载最新的版本。
 
 ```bash
-wget -c "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks" -O appimage-kpapp-appdir-template/usr/bin/winetricks
-chmod u+x appimage-kpapp-appdir-template/usr/bin/winetricks
+wget -c "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks" -O kpapp-template/usr/bin/winetricks
+chmod u+x kpapp-template/usr/bin/winetricks
 ```
 
 #### 4. 更新 unionfs-fuse（可选）
@@ -38,7 +38,7 @@ chmod u+x appimage-kpapp-appdir-template/usr/bin/winetricks
 ```bash
 # 以 Ubuntu 为例
 sudo apt-get install -y unionfs-fuse
-cp -fv /usr/bin/unionfs appimage-kpapp-appdir-template/usr/bin
+cp -fv /usr/bin/unionfs kpapp-template/usr/bin
 ```
 
 #### 5. 下载 AppimageTool
@@ -53,8 +53,8 @@ chmod u+x appimagetool.AppImage
 #### 6. 构建 kpapp-template.AppImage
 
 ```bash
-ARCH=x86_64 ./appimagetool.AppImage -n appimage-kpapp-appdir-template
-rm -rf appimage-kpapp-appdir-template
+ARCH=x86_64 ./appimagetool.AppImage -n kpapp-template
+rm -rf kpapp-template
 ```
 
 现在你得到了一个名为 `kpapp-template-x86_64.AppImage` 的可执行文件。
@@ -265,11 +265,11 @@ kpapp-template.AppImage --appimage-extract
 
 ```bash
 # 克隆仓库到本地
-git clone https://github.com/zerobikappa/appimage-kpapp-appdir-template
+git clone https://github.com/zerobikappa/kpapp-template
 # 删除不必要的文件
-./appimage-kpapp-appdir-template/.remove-appdir-git.sh
+./kpapp-template/.remove-appdir-git.sh
 # 更改你的项目目录的名字
-mv appimage-kpapp-appdir-template myproject
+mv kpapp-template myproject
 ```
 
 这样你同样可以得到一份干净的模板。

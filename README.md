@@ -1,6 +1,6 @@
-# appimage-kpapp-appdir-template
+# kpapp-template
 
-[English](https://github.com/zerobikappa/appimage-kpapp-appdir-template/blob/main/README.md) - [简体中文](https://github.com/zerobikappa/appimage-kpapp-appdir-template/blob/main/README.zh.md)
+[English](https://github.com/zerobikappa/kpapp-template/blob/main/README.md) - [简体中文](https://github.com/zerobikappa/kpapp-template/blob/main/README.zh.md)
 
 (some content may be outdate due to project holder was too lazy to update README (´･ω･`) )
 
@@ -13,7 +13,7 @@ My bash script tool to install or test windows .exe before bundle it into .appim
 #### 1. clone .git repo
 
 ```bash
-git clone https://github.com/zerobikappa/appimage-kpapp-appdir-template
+git clone https://github.com/zerobikappa/kpapp-template
 ```
 
 #### 2. remove unnecessary files
@@ -21,7 +21,7 @@ git clone https://github.com/zerobikappa/appimage-kpapp-appdir-template
 remove files which are unnecessary to bundle into .appimage package.
 
 ```bash
-appimage-kpapp-appdir-template/.remove-appdir-git.sh
+kpapp-template/.remove-appdir-git.sh
 ```
 
 #### 3. update winetricks script(optional)
@@ -29,8 +29,8 @@ appimage-kpapp-appdir-template/.remove-appdir-git.sh
 (optional) [winetricks](https://github.com/Winetricks/winetricks) script bundled in this repo. If not work in your system, please get the lastest script and replace the script.
 
 ```bash
-wget -c "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks" -O appimage-kpapp-appdir-template/usr/bin/winetricks
-chmod u+x appimage-kpapp-appdir-template/usr/bin/winetricks
+wget -c "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks" -O kpapp-template/usr/bin/winetricks
+chmod u+x kpapp-template/usr/bin/winetricks
 ```
 
 #### 4. update unionfs(optional)
@@ -40,7 +40,7 @@ chmod u+x appimage-kpapp-appdir-template/usr/bin/winetricks
 ```bash
 # for Ubuntu
 sudo apt-get install -y unionfs-fuse
-cp -fv /usr/bin/unionfs appimage-kpapp-appdir-template/usr/bin
+cp -fv /usr/bin/unionfs kpapp-template/usr/bin
 ```
 
 #### 5. get AppimageTool
@@ -55,8 +55,8 @@ chmod u+x appimagetool.AppImage
 #### 6. build kpapp-template.AppImage
 
 ```bash
-ARCH=x86_64 ./appimagetool.AppImage -n appimage-kpapp-appdir-template
-rm -rf appimage-kpapp-appdir-template
+ARCH=x86_64 ./appimagetool.AppImage -n kpapp-template
+rm -rf kpapp-template
 ```
 
 now you get the `kpapp-template-x86_64.AppImage` binary.
