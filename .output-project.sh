@@ -20,12 +20,14 @@ HERE=${SELF%/*}
 if [ -n "$KPAPP_NAME" ];
 then
     echo "KPAPP_NAME=$KPAPP_NAME" > "$HERE/temp_var.config"
-else
-    if [ -f "$HERE/temp_var.config" ];
-    then
-        source "$HERE/temp_var.config"
-        echo "load from temp_var.config, KPAPP_NAME=$KPAPP_NAME"
-    fi
+elif [ -f "$HERE/temp_var.config" ];
+then
+    source "$HERE/temp_var.config"
+    echo "load from temp_var.config, KPAPP_NAME=$KPAPP_NAME"
+elif (ls "$HERE"/usr/share/metainfo/*.appdata.xml)
+then
+    KPAPP_NAME=$(grep -zo "<provides>.*</provides>" "$HERE"/usr/share/metainfo/*.appdata.xml |grep "<binary>" -a|sed 's/^.*<binary>//'|sed 's/<\/binary>.*$//')
+    echo "use default binary name from appdata.xml, KPAPP_NAME=$KPAPP_NAME"
 fi
 
 if [ -z "$KPAPP_NAME" ];
