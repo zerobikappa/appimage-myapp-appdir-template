@@ -158,7 +158,6 @@ function print_version(){
     APPLICATION_DESCRIPTION=$(cat "$APPDIR"/*.desktop | grep -i "comment=") && APPLICATION_DESCRIPTION=${APPLICATION_DESCRIPTION#*"="}
     [[ -z $KPAPPLANG ]] && KPAPPLANG="(not set default language)"
     cat << EOF
-
 ***Application Info***
 AppRun script version: $KPAPPRUN_VERSION
 .exe name: $EXENAME
