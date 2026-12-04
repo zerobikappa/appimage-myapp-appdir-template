@@ -2,20 +2,20 @@
 
 ##############################################
 ## Bash source setting
-if [[ $MYAPP_CORE_SOURCED -eq 1 ]];
+if [[ $_CORE_SOURCED -eq 1 ]];
 then
     return
 else
-    MYAPP_CORE_SOURCED=1
-    export MYAPP_CORE_SOURCED
+    _CORE_SOURCED=1
+    export _CORE_SOURCED
 fi
 
 # only for code analysis with coc.vim
-source ./myapp-debug.sh 2>/dev/null
-source ./myapp-plugin-exeinfo.sh 2>/dev/null
-source ./myapp-plugin-imageshow.sh 2>/dev/null
-source ./myapp-plugin-wine.sh 2>/dev/null
-source ./myapp-plugin-unionfs-fuse.sh 2>/dev/null
+source ./kpapp-debug.sh 2>/dev/null
+source ./kpapp-plugin-exeinfo.sh 2>/dev/null
+source ./kpapp-plugin-imageshow.sh 2>/dev/null
+source ./kpapp-plugin-wine.sh 2>/dev/null
+source ./kpapp-plugin-unionfs-fuse.sh 2>/dev/null
 #############################################
 
 
@@ -110,7 +110,7 @@ EOF
 ##############################################
 ## print version message of the appimage file.
 # required env:
-#     $MYAPPRUN_VERSION: myapp script version.
+#     $RUN_VERSION: kpapp script version.
 #     $APPDIR
 function print_version(){
 
@@ -129,45 +129,45 @@ function print_version(){
     fi
     # Only detect exeinfo_profile under $APPDIR. 
     # exeinfo_profile under $APPIMAGE_CACHE_DIR was ignored.
-    # Prevent using $MYAPP_NAME, because user may input this env variable in commandline.
-    # Guess MYAPP_NAME value from the path of exeinfo_profile.
+    # Prevent using $_NAME, because user may input this env variable in commandline.
+    # Guess _NAME value from the path of exeinfo_profile.
     #
-    # TODO: if installed game into /opt, this command cannot function correctly, need to create a function to pre-handle $MYAPP_NAME.
-    local READ_MYAPP_NAME
-    READ_MYAPP_NAME="$(find "${APPDIR}/opt" -name "exeinfo_profile" | grep "myapp_exeinfo")"
-    READ_MYAPP_NAME="${READ_MYAPP_NAME%/myapp_exeinfo/exeinfo_profile}"
-    READ_MYAPP_NAME="${READ_MYAPP_NAME##*/opt/}"
-    if [[ -n "${READ_MYAPP_NAME}" ]];
+    # TODO: if installed game into /opt, this command cannot function correctly, need to create a function to pre-handle $_NAME.
+    local READ__NAME
+    READ__NAME="$(find "${APPDIR}/opt" -name "exeinfo_profile" | grep "kpapp_exeinfo")"
+    READ__NAME="${READ_KPAPP_NAME%/kpapp_exeinfo/exeinfo_profile}"
+    READ__NAME="${READ_KPAPP_NAME##*/opt/}"
+    if [[ -n "${READ__NAME}" ]];
     then
-        if [[ -f "$(readlink -m "${APPDIR}/opt/${READ_MYAPP_NAME}/myapp_exeinfo/exeinfo_profile")" ]];
+        if [[ -f "$(readlink -m "${APPDIR}/opt/${READ__NAME}/kpapp_exeinfo/exeinfo_profile")" ]];
         then
-            source "$(readlink -m "${APPDIR}/opt/${READ_MYAPP_NAME}/myapp_exeinfo/exeinfo_profile")"
+            source "$(readlink -m "${APPDIR}/opt/${READ__NAME}/kpapp_exeinfo/exeinfo_profile")"
         fi
     fi
     [[ -z $EXENAME ]] && EXENAME="(empty)(not set in AppDir)"
     APPLICATION_NAME=$(cat "$APPDIR"/*.desktop | grep -i "name=") && APPLICATION_NAME=${APPLICATION_NAME#*"="}
     APPLICATION_DESCRIPTION=$(cat "$APPDIR"/*.desktop | grep -i "comment=") && APPLICATION_DESCRIPTION=${APPLICATION_DESCRIPTION#*"="}
-    [[ -z $MYAPPLANG ]] && MYAPPLANG="(not set default language)"
+    [[ -z $LANG ]] && KPAPPLANG="(not set default language)"
     cat << EOF
 
   ***Application Info***
-  AppRun script version: $MYAPPRUN_VERSION
+  AppRun script version: $RUN_VERSION
   .exe name: $EXENAME
   application name: $APPLICATION_NAME
   application description: $APPLICATION_DESCRIPTION
   optional language:
-      LANG=$MYAPPLANG(default)
+      LANG=$LANG(default)
 EOF
 
 # Only detect exeinfo_profile under $APPDIR. 
 # exeinfo_profile under $APPIMAGE_CACHE_DIR was ignored.
-if [[ -n "$READ_MYAPP_NAME" ]];
+if [[ -n "$READ__NAME" ]];
 then
-    find "$(readlink -m "${APPDIR}/opt/${READ_MYAPP_NAME}/myapp_exeinfo")" -mindepth 1 -maxdepth 1 -name "exeinfo_profile.*" -print0 | sort -z | while read -d $'\0' OPTIONAL_EXEINFO_PROFILE;
+    find "$(readlink -m "${APPDIR}/opt/${READ__NAME}/kpapp_exeinfo")" -mindepth 1 -maxdepth 1 -name "exeinfo_profile.*" -print0 | sort -z | while read -d $'\0' OPTIONAL_EXEINFO_PROFILE;
         do
             local TEMP_KEY_WORD
-            TEMP_KEY_WORD="$(cat "$OPTIONAL_EXEINFO_PROFILE" | grep '^[[:blank:]]*[^[:blank:]#]' | grep "MYAPPLANG=")"
-            TEMP_KEY_WORD="${TEMP_KEY_WORD#*'MYAPPLANG='}"
+            TEMP_KEY_WORD="$(cat "$OPTIONAL_EXEINFO_PROFILE" | grep '^[[:blank:]]*[^[:blank:]#]' | grep "LANG=")"
+            TEMP_KEY_WORD="${TEMP_KEY_WORD#*'LANG='}"
             TEMP_KEY_WORD="${TEMP_KEY_WORD##\"}"
             TEMP_KEY_WORD="${TEMP_KEY_WORD%%\"}"
             [[ -z "$TEMP_KEY_WORD" ]] && continue
@@ -219,8 +219,8 @@ function core_handle_param(){
     
     declare -g SAVEDATA_FLAG=0
     declare -g WALKTHROUGH_FLAG=0
-    declare -g MYAPP_FUSE=""
-    declare -g MYAPP_FUSE_FLAG=0
+    declare -g _FUSE=""
+    declare -g _FUSE_FLAG=0
     declare -g UNIONFS_BIN=""
     declare -g UNIONFS_BIN_FLAG=0
     declare -g TEST_WINETRICKS_FLAG=0
@@ -281,11 +281,11 @@ function core_handle_param(){
                 fi
                 shift ;;
             --fuse)
-                MYAPP_FUSE_FLAG=1
+                _FUSE_FLAG=1
                 if [[ "$temp_para_type" == "ll" ]];
                 then
-                    MYAPP_FUSE="${1#*=}"
-                    if ! [[ "$MYAPP_FUSE" =~ ^(unionfs|overlayfs)$ ]];
+                    _FUSE="${1#*=}"
+                    if ! [[ "$_FUSE" =~ ^(unionfs|overlayfs)$ ]];
                     then
                         echo "[$(basename "${BASH_SOURCE[0]}")] ERROR: invalid option $1" >&2
                         exit 1
@@ -337,9 +337,9 @@ function core_handle_param(){
                 if [[ -z "$*" && -z "${next_parameters[*]}" ]];
                 then
                     break
-                elif [[ ! $MYAPPDEBUG -eq 1 ]];
+                elif [[ ! $DEBUG -eq 1 ]];
                 then
-                    echo "[$(basename "${BASH_SOURCE[0]}")] ERROR: not MYAPPDEBUG mode now. prevent to pass any unknown option." >&2
+                    echo "[$(basename "${BASH_SOURCE[0]}")] ERROR: not DEBUG mode now. prevent to pass any unknown option." >&2
                     echo "[$(basename "${BASH_SOURCE[0]}")] ERROR: unknown options, ignored: ${next_parameters[*]} $*" >&2
                     # TODO: bugs: vimspector+vscode-bash-debug always append a "undefined" argument.
                     # which will cause exit here.
@@ -367,12 +367,12 @@ function core_handle_param(){
                     shift
                     temp_parameters=("${temp_parameters[@]}" "$@")
                     set -- "${temp_parameters[@]}"
-                elif [[ $MYAPPDEBUG -eq 1 ]];
+                elif [[ $DEBUG -eq 1 ]];
                 then
                     next_parameters+=("$1")
                     shift
                 else
-                    echo "[$(basename "${BASH_SOURCE[0]}")] ERROR: not MYAPPDEBUG mode now. prevent to pass any unknow option." >&2
+                    echo "[$(basename "${BASH_SOURCE[0]}")] ERROR: not DEBUG mode now. prevent to pass any unknow option." >&2
                     echo "[$(basename "${BASH_SOURCE[0]}")] ERROR: unknown options, ignored: $1" >&2
                     # TODO: bugs: vimspector+vscode-bash-debug always append a "undefined" argument.
                     # which will cause exit here.
@@ -386,7 +386,7 @@ function core_handle_param(){
     done
     
     # as the case<...>esac statement set above, if you want to debug your appimage and make some unknown option/argument passthrough to wine, you can follow:
-    # set the env: MYAPPDEBUG=1 (otherwise it will prevent unknown option/argument passthrough)
+    # set the env: DEBUG=1 (otherwise it will prevent unknown option/argument passthrough)
     # then all unused option will be passed to wine.
     # you can also place "--" before your option to avoid my script catching your option. for example:
     # ./yourappimagename -s    the "-s" option will be catched by my script to run "load savedata"
@@ -395,7 +395,7 @@ function core_handle_param(){
     # --fuse-bin requires --fuse
     if [[ $UNIONFS_BIN_FLAG -eq 1 ]];
     then
-        if ! [[ $MYAPP_FUSE_FLAG -eq 1 ]];
+        if ! [[ $_FUSE_FLAG -eq 1 ]];
         then
             echo "[$(basename "${BASH_SOURCE[0]}")] ERROR: --fuse-bin was set but --fuse was not set." >&2
             exit 1
@@ -429,11 +429,11 @@ function core_handle_param(){
 #       $ARGV0
 #
 # Optional env:
-#   $MYAPP_NAME
+#   $_NAME
 #
 # export env:
 #   $APPIMAGE_CACHE_DIR
-#   $MYAPP_NAME (if $MYAPP_NAME is not valid.)
+#   $_NAME (if $KPAPP_NAME is not valid.)
 function core_cache_dir_setup(){
     if [[ -d ${APPIMAGE}.cache ]];
     then
@@ -456,15 +456,15 @@ function core_cache_dir_setup(){
         export APPIMAGE_CACHE_DIR
     fi
 
-    if [[ -z "$MYAPP_NAME" ]];
+    if [[ -z "$_NAME" ]];
     then
-        echo 'MYAPP_NAME not set, change to default name "myapp".' >&2
-        MYAPP_NAME="myapp"
+        echo '_NAME not set, change to default name "kpapp".' >&2
+        _NAME="kpapp"
     else
-        if [[ ! -d "$APPDIR/opt/$MYAPP_NAME" ]] && [[ ! -d "$APPIMAGE_CACHE_DIR/opt/$MYAPP_NAME" ]];
+        if [[ ! -d "$APPDIR/opt/$_NAME" ]] && [[ ! -d "$APPIMAGE_CACHE_DIR/opt/$KPAPP_NAME" ]];
         then
-            echo "directory $MYAPP_NAME not set, change to default MYAPP_NAME='myapp'." >&2
-            MYAPP_NAME="myapp"
+            echo "directory $_NAME not set, change to default KPAPP_NAME='kpapp'." >&2
+            _NAME="kpapp"
         fi
     fi
 
@@ -502,8 +502,8 @@ function atexit() {
     export ATEXIT_FLAG=1
 
     # "rm -rf" included, must check env first.
-    [[ -z "$APPDIR" ]] && echo "[myapp:atexit] ERROR:\$APPDIR not set, could not clean temp files" >&2 && return
-    [[ -z "$APPIMAGE_CACHE_DIR" ]] && echo "[myapp:atexit] ERROR:\$APPIMAGE_CACHE_DIR not set, could not clean temp files." >&2 && return
+    [[ -z "$APPDIR" ]] && echo "[kpapp:atexit] ERROR:\$APPDIR not set, could not clean temp files" >&2 && return
+    [[ -z "$APPIMAGE_CACHE_DIR" ]] && echo "[kpapp:atexit] ERROR:\$APPIMAGE_CACHE_DIR not set, could not clean temp files." >&2 && return
 
     # some application will change the reg in wine.
     # if return out of this function directly without waiting wine shutdown,
@@ -560,7 +560,7 @@ function preexit(){
 ## you can see this info when using commandline
 ## to launch this app.
 # required env:
-#     $MNT_MYAPP
+#     $MNT_
 #     $WALKTHROUGH_TEMP
 function walkthrough_browser(){
     echo "start >>>>>>>> [${FUNCNAME[0]}]" >&3
@@ -574,19 +574,19 @@ function walkthrough_browser(){
 EOF
 
     # NOTUSED: cannot handle file name with whitespace
-    #for i in $(ls "$MNT_MYAPP/myapp_walkthrough"/*.html);
+    #for i in $(ls "$MNT_/kpapp_walkthrough"/*.html);
     #do
-    #    #echo "  file://$MNT_MYAPP/drive_d/myapp_walkthrough/$i"
+    #    #echo "  file://$MNT_/drive_d/kpapp_walkthrough/$i"
     #    # ls will output the full path if run -> ls /full/path/to/file/*.html
     #    echo "  file://$i"
     #done
 
     # althrough it can handle file name including whitespace character, it is still recommanded to remove all whitespace from filename
-    find "$MNT_MYAPP/myapp_walkthrough" -mindepth 1 -maxdepth 1 -name "*.html" -print0 | while read -d $'\0' WALKTHROUGH_TEMP;
+    find "$MNT_/kpapp_walkthrough" -mindepth 1 -maxdepth 1 -name "*.html" -print0 | while read -d $'\0' WALKTHROUGH_TEMP;
     do
         echo "  file://$WALKTHROUGH_TEMP"
     done
-    find "$MNT_MYAPP/myapp_walkthrough" -mindepth 1 -maxdepth 1 -name "*.pdf" -print0 | while read -d $'\0' WALKTHROUGH_TEMP;
+    find "$MNT_/kpapp_walkthrough" -mindepth 1 -maxdepth 1 -name "*.pdf" -print0 | while read -d $'\0' WALKTHROUGH_TEMP;
     do
         echo "  file://$WALKTHROUGH_TEMP"
     done
@@ -610,8 +610,8 @@ EOF
         OPEN_BROWSER="i3-sensible-browser"
     fi
 
-    [[ -n "$(find "$MNT_MYAPP/myapp_walkthrough" -mindepth 1 -maxdepth 1 -name "*.html")" ]] && "$OPEN_BROWSER" "$MNT_MYAPP/myapp_walkthrough"/*.html &
-    [[ -n "$(find "$MNT_MYAPP/myapp_walkthrough" -mindepth 1 -maxdepth 1 -name "*.pdf")" ]] && "$OPEN_BROWSER" "$MNT_MYAPP/myapp_walkthrough"/*.pdf &
+    [[ -n "$(find "$MNT_/kpapp_walkthrough" -mindepth 1 -maxdepth 1 -name "*.html")" ]] && "$OPEN_BROWSER" "$MNT_KPAPP/kpapp_walkthrough"/*.html &
+    [[ -n "$(find "$MNT_/kpapp_walkthrough" -mindepth 1 -maxdepth 1 -name "*.pdf")" ]] && "$OPEN_BROWSER" "$MNT_KPAPP/kpapp_walkthrough"/*.pdf &
 
     echo "end >>>>>>>> [${FUNCNAME[0]}]" >&3
 }
@@ -624,7 +624,7 @@ EOF
 ## savedata.
 # Required env:
 #   $USER
-#   $MNT_MYAPP
+#   $MNT_
 #   $HOME_FAKE
 #
 # Export env:
@@ -639,18 +639,18 @@ function savedata_replace(){
     #if [[ $SAVEDATA_IN_HOME -eq 0 ]];
     #then
     #    mkdir -p "$SAVEDATA_DIR"
-    #    cp -r --suffix=.myapp."$USER".backup "$MNT_MYAPP/myapp_savedata"/* "$SAVEDATA_DIR"
+    #    cp -r --suffix=.kpapp."$USER".backup "$MNT_/kpapp_savedata"/* "$SAVEDATA_DIR"
     #elif [[ $SAVEDATA_IN_HOME -eq 1 ]];
     #then
     #    mkdir -p "$SAVEDATA_DIR"
-    #    cp -r --suffix=.myapp."$USER".backup "$MNT_MYAPP/myapp_savedata"/* "$SAVEDATA_DIR"
+    #    cp -r --suffix=.kpapp."$USER".backup "$MNT_/kpapp_savedata"/* "$SAVEDATA_DIR"
     #fi
 
     #mkdir -p "$SAVEDATA_DIR"
     #if [[ $? -eq 0 ]];
     if (mkdir -p "$SAVEDATA_DIR");
     then
-        cp -r --suffix=.myapp."$USER".backup "$MNT_MYAPP/myapp_savedata"/* "$SAVEDATA_DIR"
+        cp -r --suffix=.kpapp."$USER".backup "$MNT_/kpapp_savedata"/* "$SAVEDATA_DIR"
     else
         echo "failed to setup savedate directory: $SAVEDATA_DIR" >&2
     fi
@@ -666,7 +666,7 @@ function savedata_replace(){
 ## application.
 # Required env:
 #   $USER
-#   $MNT_MYAPP
+#   $MNT_
 #   $HOME_FAKE
 #   $SAVEDATA_DIR
 #
@@ -685,20 +685,20 @@ function savedata_restore(){
 
     echo ""
     echo "remove temp savedata..."
-    find "$MNT_MYAPP/myapp_savedata/" -mindepth 1 -type f -print0 | while read -d $'\0' SAVEDATA_TEMP;
+    find "$MNT_/kpapp_savedata/" -mindepth 1 -type f -print0 | while read -d $'\0' SAVEDATA_TEMP;
     do
-        rm -fv "$SAVEDATA_DIR/${SAVEDATA_TEMP#"$MNT_MYAPP/myapp_savedata/"}" 2>/dev/null
+        rm -fv "$SAVEDATA_DIR/${SAVEDATA_TEMP#"$MNT_/kpapp_savedata/"}" 2>/dev/null
     done
     unset SAVEDATA_TEMP
 
     echo ""
     echo "restore user savedata..."
-    #SAVEDATA_RESTORE_LIST="$(find "$FIND_DIR" -type f -name "*.myapp.$USER.backup")"
+    #SAVEDATA_RESTORE_LIST="$(find "$FIND_DIR" -type f -name "*.kpapp.$USER.backup")"
     #for SAVEDATA_BACKUP in $SAVEDATA_RESTORE_LIST ; do    #NOT USED: could not handle filename with whitespace
-    find "$SAVEDATA_DIR" -mindepth 1 -name "*.myapp.$USER.backup" -print0 | while read -d $'\0' SAVEDATA_BACKUP;
+    find "$SAVEDATA_DIR" -mindepth 1 -name "*.kpapp.$USER.backup" -print0 | while read -d $'\0' SAVEDATA_BACKUP;
     do
-        #echo  "$SAVEDATA_BACKUP" ' >>to>> ' "${SAVEDATA_BACKUP%".myapp.$USER.backup"}"
-        mv -fv "$SAVEDATA_BACKUP" "${SAVEDATA_BACKUP%".myapp.$USER.backup"}"
+        #echo  "$SAVEDATA_BACKUP" ' >>to>> ' "${SAVEDATA_BACKUP%".kpapp.$USER.backup"}"
+        mv -fv "$SAVEDATA_BACKUP" "${SAVEDATA_BACKUP%".kpapp.$USER.backup"}"
     done
     echo ""
     unset SAVEDATA_BACKUP
@@ -710,7 +710,7 @@ function savedata_restore(){
 ##############################################
 ## show user savedata location on std_out
 # required env:
-#   $UPPERDIR_MYAPP
+#   $UPPERDIR_
 #   $UPPERDIR_HOME
 function savedata_show_location(){
     echo "start >>>>>>>> [${FUNCNAME[0]}]" >&3
@@ -722,7 +722,7 @@ cat << EOF
 @
   your files are saved in:
 @
-    file://$UPPERDIR_MYAPP/
+    file://$UPPERDIR_/
     file://$UPPERDIR_HOME/
 @
 @
@@ -750,8 +750,8 @@ EOF
 # Optional env:
 #   $EXEINFO_GEN_FLAG
 #   $TEST_WINETRICKS_FLAG
-#   $MYAPPLANG
-function myapp_launch(){
+#   $LANG
+function kpapp_launch(){
     # should mount unionfs before run exeinfo generator
     # because zenity and kdialog may read the config files in $HOME
     # what is more, it may need to use $XDG_{DOCUMENTS,DOWNLOAD,...}_DIR to 
@@ -771,7 +771,7 @@ function myapp_launch(){
     
     if [[ ! $EXEINFO_GEN_FLAG -eq 1 ]];
     then
-        [[ -n $MYAPPLANG ]] && LANG=$MYAPPLANG || echo "MYAPPLANG not set, using current LANG:$LANG"
+        [[ -n $LANG ]] && LANG=$KPAPPLANG || echo "KPAPPLANG not set, using current LANG:$LANG"
         export HOME="$HOME_FAKE"
         export XDG_CONFIG_HOME="$HOME_FAKE/.config"
         exeinfo_user_dirs

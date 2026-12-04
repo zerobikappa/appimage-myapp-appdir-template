@@ -1,6 +1,6 @@
-# appimage-myapp-appdir-template
+# appimage-kpapp-appdir-template
 
-[English](https://github.com/zerobikappa/appimage-myapp-appdir-template/blob/main/README.md) - [简体中文](https://github.com/zerobikappa/appimage-myapp-appdir-template/blob/main/README.zh.md)
+[English](https://github.com/zerobikappa/appimage-kpapp-appdir-template/blob/main/README.md) - [简体中文](https://github.com/zerobikappa/appimage-kpapp-appdir-template/blob/main/README.zh.md)
 
 (some content may be outdate due to project holder was too lazy to update README (´･ω･`) )
 
@@ -13,7 +13,7 @@ My bash script tool to install or test windows .exe before bundle it into .appim
 #### 1. clone .git repo
 
 ```bash
-git clone https://github.com/zerobikappa/appimage-myapp-appdir-template
+git clone https://github.com/zerobikappa/appimage-kpapp-appdir-template
 ```
 
 #### 2. remove unnecessary files
@@ -21,7 +21,7 @@ git clone https://github.com/zerobikappa/appimage-myapp-appdir-template
 remove files which are unnecessary to bundle into .appimage package.
 
 ```bash
-appimage-myapp-appdir-template/.remove-appdir-git.sh
+appimage-kpapp-appdir-template/.remove-appdir-git.sh
 ```
 
 #### 3. update winetricks script(optional)
@@ -29,8 +29,8 @@ appimage-myapp-appdir-template/.remove-appdir-git.sh
 (optional) [winetricks](https://github.com/Winetricks/winetricks) script bundled in this repo. If not work in your system, please get the lastest script and replace the script.
 
 ```bash
-wget -c "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks" -O appimage-myapp-appdir-template/usr/bin/winetricks
-chmod u+x appimage-myapp-appdir-template/usr/bin/winetricks
+wget -c "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks" -O appimage-kpapp-appdir-template/usr/bin/winetricks
+chmod u+x appimage-kpapp-appdir-template/usr/bin/winetricks
 ```
 
 #### 4. update unionfs(optional)
@@ -40,7 +40,7 @@ chmod u+x appimage-myapp-appdir-template/usr/bin/winetricks
 ```bash
 # for Ubuntu
 sudo apt-get install -y unionfs-fuse
-cp -fv /usr/bin/unionfs appimage-myapp-appdir-template/usr/bin
+cp -fv /usr/bin/unionfs appimage-kpapp-appdir-template/usr/bin
 ```
 
 #### 5. get AppimageTool
@@ -52,19 +52,19 @@ wget -c "https://github.com/AppImage/AppImageKit/releases/download/continuous/ap
 chmod u+x appimagetool.AppImage
 ```
 
-#### 6. build myapp-template.AppImage
+#### 6. build kpapp-template.AppImage
 
 ```bash
-ARCH=x86_64 ./appimagetool.AppImage -n appimage-myapp-appdir-template
-rm -rf appimage-myapp-appdir-template
+ARCH=x86_64 ./appimagetool.AppImage -n appimage-kpapp-appdir-template
+rm -rf appimage-kpapp-appdir-template
 ```
 
-now you get the `myapp-template-x86_64.AppImage` binary.
+now you get the `kpapp-template-x86_64.AppImage` binary.
 
 ```bash
 ls
 ###>>>
-myapp-template-x86_64.AppImage
+kpapp-template-x86_64.AppImage
 ```
 
 ---
@@ -84,24 +84,24 @@ sudo apt-get wine
 `$HOME` directory will be redirected to `appimage.cache/home/public_user` directory and `$XDG_CONFIG_HOME` will be redirected to `appimage.cache/home/public_user/.config` directory. In order to keep the same structure between `AppDir` and `appimage.cache` directory.
 
 ```bash
-./myapp-template-x86_64.AppImage --portable-cache
+./kpapp-template-x86_64.AppImage --portable-cache
 ```
 
-then you can see `myapp-template-x86_64.AppImage.cache` directory was created.
+then you can see `kpapp-template-x86_64.AppImage.cache` directory was created.
 
 ```bash
 ls
 ###>>>
-myapp-template-x86_64.AppImage
-myapp-template-x86_64.AppImage.cache/
+kpapp-template-x86_64.AppImage
+kpapp-template-x86_64.AppImage.cache/
 ```
 
 #### 3. test to open wine with winetricks
 
 ```bash
-./myapp-template-x86_64.AppImage -t
+./kpapp-template-x86_64.AppImage -t
 # or
-./myapp-template-x86_64.AppImage --test-winetricks
+./kpapp-template-x86_64.AppImage --test-winetricks
 ```
 
 this action will also create a wine prefix if no wineprefix was found in appimage.cache.
@@ -109,9 +109,9 @@ default using `WINEARCH=win64`, which will create a `appimage.cache/usr/share/wi
 
 ```bash
 ## to create win32 prefix
-WINEARCH=win32 ./myapp-template-x86_64.AppImage -t
+WINEARCH=win32 ./kpapp-template-x86_64.AppImage -t
 # or
-WINEARCH=win32 ./myapp-template-x86_64.AppImage --test-winetricks
+WINEARCH=win32 ./kpapp-template-x86_64.AppImage --test-winetricks
 ```
 
 `win32` and `win64` prefix are separated and will not conflict with each other. you can test your EXE in different wine prefix.
@@ -119,20 +119,20 @@ WINEARCH=win32 ./myapp-template-x86_64.AppImage --test-winetricks
 #### 4. install your exe application
 
 in previous step, if `winetricks` GUI is opened with no error, you can choose menu to open `explorer` and launch `.exe` file to install game.
-in my script, I setup a `D drive`(d:\\) for installing software. please do not install software in any other drives. It is OK to install software in `C drive`(c:\\) but NOT RECOMMAND. because it would be deleted if you remove the wine prefix (`myapp-template-x86_64.AppImage.cache/usr/share/win64` and `myapp-template-x86_64.AppImage.cache/usr/share/win32`).
+in my script, I setup a `D drive`(d:\\) for installing software. please do not install software in any other drives. It is OK to install software in `C drive`(c:\\) but NOT RECOMMAND. because it would be deleted if you remove the wine prefix (`kpapp-template-x86_64.AppImage.cache/usr/share/win64` and `kpapp-template-x86_64.AppImage.cache/usr/share/win32`).
 actually, after you install the software in `D drive`, you will find that the `D drive` is setup to be outside of`$WINEPREFIX`:
 
 ```bash
 ## directory list
-myapp-template-x86_64.AppImage.cache/usr/share/drive_d
-myapp-template-x86_64.AppImage.cache/usr/share/win32
-myapp-template-x86_64.AppImage.cache/usr/share/win64
+kpapp-template-x86_64.AppImage.cache/usr/share/drive_d
+kpapp-template-x86_64.AppImage.cache/usr/share/win32
+kpapp-template-x86_64.AppImage.cache/usr/share/win64
 ```
 
 if you want to clear the wine prefix but do not want to remove the files in `D drive`, just remove the wine prefix then run :
 
 ```bash
-myapp-template-x86_64.AppImage --test-winetricks
+kpapp-template-x86_64.AppImage --test-winetricks
 ```
 
 to rebuild the `$WINEPREFIX`.
@@ -144,16 +144,16 @@ other drives' entries will be removed everytime after the process is ended.
 run:
 
 ```bash
-myapp-template-x86_64.AppImage --exeinfo-gen
+kpapp-template-x86_64.AppImage --exeinfo-gen
 ```
 
 you can set below two options in this dialog:
 
 1) choose the .exe file to be launch;
-2) choose the location where the software/game will save config files in it. (this option may only use for standalone games, such as RPG games or novel games. after set this option, you can save a full-achieved savedata in `myapp-template-x86_64.AppImage/usr/share/drive_d/savedata/` then use `--savedata` arg option to load the full-achieved savedata. you can set this option later if you do not know where is the target location.)
+2) choose the location where the software/game will save config files in it. (this option may only use for standalone games, such as RPG games or novel games. after set this option, you can save a full-achieved savedata in `kpapp-template-x86_64.AppImage/usr/share/drive_d/savedata/` then use `--savedata` arg option to load the full-achieved savedata. you can set this option later if you do not know where is the target location.)
 
 then it will generate a config file:
-`myapp-template-x86_64.AppImage.cache/usr/share/exeinfo_profile`
+`kpapp-template-x86_64.AppImage.cache/usr/share/exeinfo_profile`
 
 no need to modify AppRun script to setup the .exe path.
 
@@ -167,7 +167,7 @@ no need to modify AppRun script to setup the .exe path.
 after generate the exeinfo_profile, just run:
 
 ```bash
-./myapp-template-x86_64.AppImage &
+./kpapp-template-x86_64.AppImage &
 ```
 
 then it will read the information from exeinfo_profile and launch the software.
@@ -180,27 +180,27 @@ furthermore, you can run AppRun script directly from AppDir, for example:
 run:
 
 ```bash
-./myapp-template-x86_64.AppImage --appimage-extract	# extract a copy of template from .appimage package
+./kpapp-template-x86_64.AppImage --appimage-extract	# extract a copy of template from .appimage package
 ```
 
 now you get the files extracted in directory   `squashfs-root/`
 then:
 
 ```bash
-mv squashfs-root myapp-template
-mv myapp-template-x86_64.AppImage.cache myapp-template.cache	# match the name with myapp-template/ directory.
-mv myapp-template.cache/* myapp-template/
+mv squashfs-root kpapp-template
+mv kpapp-template-x86_64.AppImage.cache kpapp-template.cache	# match the name with kpapp-template/ directory.
+mv kpapp-template.cache/* kpapp-template/
 ```
 
-after move all files into `myapp-template/`, you get an empty `myapp-template.cache/` directory.
+after move all files into `kpapp-template/`, you get an empty `kpapp-template.cache/` directory.
 
 try to run:
 
 ```bash
-myapp-template/AppRun &
+kpapp-template/AppRun &
 ```
 
-now you can check the `myapp-template.cache/` directory again, to confirm what files was touched/modified by the .exe application.
+now you can check the `kpapp-template.cache/` directory again, to confirm what files was touched/modified by the .exe application.
 
 #### 7. bundle the application
 
@@ -208,16 +208,16 @@ before bundle your application, you may want to remove some unnecessary file.
 
 ```bash
 # please stop the application/game first
-rm -rf myapp-template/home	#will be create everytime, no need to bundle into appimage
+rm -rf kpapp-template/home	#will be create everytime, no need to bundle into appimage
 # please also check other directories
 ```
 
 you may also need to modify the *.desktop file and *.png file:
 
 ```bash
-mv myapp-template/myapp-template.desktop myapp-template/other-name.desktop
-mv myapp-template/myapp-template.png myapp-template/other-name.png
-vim myapp-template/other-name.desktop	# then modify the content of *.desktop file
+mv kpapp-template/kpapp-template.desktop kpapp-template/other-name.desktop
+mv kpapp-template/kpapp-template.png kpapp-template/other-name.png
+vim kpapp-template/other-name.desktop	# then modify the content of *.desktop file
 ```
 
 for more information, please refer below project to learn about how to bundle your *.appimage:
@@ -229,7 +229,7 @@ for more information, please refer below project to learn about how to bundle yo
 now you can run:
 
 ```bash
-ARCH=x86_64 ./appimagetool.AppImage myapp-template/
+ARCH=x86_64 ./appimagetool.AppImage kpapp-template/
 ```
 
 to bundle your .appimage file.

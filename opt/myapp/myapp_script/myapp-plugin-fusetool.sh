@@ -1,1 +1,0 @@
-myapp-plugin-overlayfs-fuse.sh

@@ -17,22 +17,22 @@ SELF=$(readlink -f "$0")
 HERE=${SELF%/*}
 #############################################
 
-if [ -n "$MYAPP_NAME" ];
+if [ -n "$KPAPP_NAME" ];
 then
-    echo "MYAPP_NAME=$MYAPP_NAME" > "$HERE/temp_var.config"
+    echo "KPAPP_NAME=$KPAPP_NAME" > "$HERE/temp_var.config"
 else
     if [ -f "$HERE/temp_var.config" ];
     then
         source "$HERE/temp_var.config"
-        echo "load from temp_var.config, MYAPP_NAME=$MYAPP_NAME"
+        echo "load from temp_var.config, KPAPP_NAME=$KPAPP_NAME"
     fi
 fi
 
-if [ -z "$MYAPP_NAME" ];
+if [ -z "$KPAPP_NAME" ];
 then
-    echo "project name \$MYAPP_NAME not set, plsease specify a project name and run this script."
+    echo "project name \$KPAPP_NAME not set, plsease specify a project name and run this script."
     echo "for example:"
-    echo "MYAPP_NAME=YourProjectName ./.output-project.sh"
+    echo "KPAPP_NAME=YourProjectName ./.output-project.sh"
     exit 1
 fi
 
@@ -62,7 +62,7 @@ if [[ $RETURN_NUMBER == "u" ]];
 then
     for i in "${HERE}/output/opt"/*;
     do
-        if [[ "$(basename "$i")" != "${MYAPP_NAME}" ]];
+        if [[ "$(basename "$i")" != "${KPAPP_NAME}" ]];
         then
             rm -rf "$i"
         fi
@@ -82,43 +82,43 @@ SELF=\$(readlink -f "\$0")
 HERE=\${SELF%/*}
 #############################################
 
-MYAPP_NAME="$MYAPP_NAME" \\
+KPAPP_NAME="$KPAPP_NAME" \\
 LANG=\$LANG \\
 APPIMAGE=\$APPIMAGE \\
 APPDIR=\$APPDIR \\
 OWD=\$OWD \\
 ARGV0=\$ARGV0 \\
-"\$HERE"/opt/"$MYAPP_NAME"/myapp_script/main.sh "\$@"
+"\$HERE"/opt/"$KPAPP_NAME"/kpapp_script/main.sh "\$@"
 EOF
 
     chmod 0755 "${HERE}/output/AppRun"
     cp -ruv "${HERE}"/*.png "${HERE}/output/"
     cp -ruv "${HERE}"/*.desktop "${HERE}/output/"
     cp -ruv "${HERE}"/usr "${HERE}/output/"
-    mkdir -p "${HERE}/output/opt/${MYAPP_NAME}"
+    mkdir -p "${HERE}/output/opt/${KPAPP_NAME}"
     mkdir -p "${HERE}/output/usr/bin"
     mkdir -p "${HERE}/output/usr/share/applications"
     mkdir -p "${HERE}/output/usr/share/metainfo"
     mkdir -p "${HERE}/output/usr/share/pixmaps"
 
-    if [[ -d "${HERE}/opt/${MYAPP_NAME}" ]];
+    if [[ -d "${HERE}/opt/${KPAPP_NAME}" ]];
     then
-        echo "${HERE}/opt/${MYAPP_NAME}"
+        echo "${HERE}/opt/${KPAPP_NAME}"
         echo "copy to -->"
-        echo "${HERE}/output/opt/${MYAPP_NAME}"
-        cp -ruv "${HERE}/opt/${MYAPP_NAME}"/* "${HERE}/output/opt/${MYAPP_NAME}/"
-    elif [[ -d "${HERE}/opt/myapp" ]];
+        echo "${HERE}/output/opt/${KPAPP_NAME}"
+        cp -ruv "${HERE}/opt/${KPAPP_NAME}"/* "${HERE}/output/opt/${KPAPP_NAME}/"
+    elif [[ -d "${HERE}/opt/kpapp" ]];
     then
-        echo "${HERE}/opt/myapp"
+        echo "${HERE}/opt/kpapp"
         echo "copy to -->"
-        echo "${HERE}/output/opt/${MYAPP_NAME}"
-        cp -ruv "${HERE}/opt/myapp"/* "${HERE}/output/opt/${MYAPP_NAME}/"
+        echo "${HERE}/output/opt/${KPAPP_NAME}"
+        cp -ruv "${HERE}/opt/kpapp"/* "${HERE}/output/opt/${KPAPP_NAME}/"
     else
         echo "Failed to copy." >&2
-        echo "Cannot find ${HERE}/opt/myapp or ${HERE}/opt/${MYAPP_NAME}" >&2
+        echo "Cannot find ${HERE}/opt/kpapp or ${HERE}/opt/${KPAPP_NAME}" >&2
     fi
 
-    ln -sfv /opt/"${MYAPP_NAME}"/myapp_script/main.sh "${HERE}/output/usr/bin/${MYAPP_NAME}"
+    ln -sfv /opt/"${KPAPP_NAME}"/kpapp_script/main.sh "${HERE}/output/usr/bin/${KPAPP_NAME}"
 
     #required by appimagetool
     chmod -R a+rX "${HERE}/output"

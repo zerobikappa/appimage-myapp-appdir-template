@@ -2,17 +2,17 @@
 
 ##############################################
 ## Bash source setting
-if [[ $MYAPP_PLUGIN_WINE_SOURCED -eq 1 ]];
+if [[ $KPAPP_PLUGIN_WINE_SOURCED -eq 1 ]];
 then
     return
 else
-    MYAPP_PLUGIN_WINE_SOURCED=1
-    export MYAPP_PLUGIN_WINE_SOURCED
+    KPAPP_PLUGIN_WINE_SOURCED=1
+    export KPAPP_PLUGIN_WINE_SOURCED
 fi
 
 
 # only for code analysis with coc.vim
-source ./myapp-debug.sh 2>/dev/null
+source ./kpapp-debug.sh 2>/dev/null
 ##############################################
 
 
@@ -24,7 +24,7 @@ function wine_test_env(){
     echo "required:"
     debug_print_env APPDIR APPIMAGE_CACHE_DIR EXEINFO_GEN_METHOD
     echo "optional:"
-    debug_print_env MYAPPDEBUG EXE_LDIR EXE_WROOT EXE_WDIR EXENAME SAVEDATA_IN_HOME SAVEDATA_DIR MYAPPLANG
+    debug_print_env KPAPPDEBUG EXE_LDIR EXE_WROOT EXE_WDIR EXENAME SAVEDATA_IN_HOME SAVEDATA_DIR KPAPPLANG
 }
 ##############################################
 
@@ -102,9 +102,9 @@ function wine_detect_winetricks(){
 ##############################################
 ## setup WINE env variables
 # Required env:
-#   $MNT_MYAPP:
+#   $MNT_KPAPP:
 #     Need to set $WINEPREFIX path under
-#     $MNT_MYAPP.
+#     $MNT_KPAPP.
 #
 # Optional env:
 #   $WINEARCH:
@@ -138,8 +138,8 @@ function wine_set_env(){
     # prevent wine setup application menu，no confirm if this setting was effected or not
     export WINEDLLOVERRIDES=winemenubuilder.exe=d
 
-    [[ -z "$MNT_MYAPP" ]] && echo "[$(basename "${BASH_SOURCE[0]}"):${FUNCNAME[0]}] ERROR: \$MNT_MYAPP not set" >&2 && exit
-    export WINEPREFIX="$MNT_MYAPP/myapp_prefix/wine.$WINEARCH/pfx"
+    [[ -z "$MNT_KPAPP" ]] && echo "[$(basename "${BASH_SOURCE[0]}"):${FUNCNAME[0]}] ERROR: \$MNT_KPAPP not set" >&2 && exit
+    export WINEPREFIX="$MNT_KPAPP/kpapp_prefix/wine.$WINEARCH/pfx"
 
     echo "end >>>>>>>> [${FUNCNAME[0]}]" >&3
 }
@@ -156,8 +156,8 @@ function wine_set_env(){
 #     Should be already set.
 #   $WINEPREFIX
 #     Same reason as above.
-#   $MNT_MYAPP
-#   $PID_MYAPP:
+#   $MNT_KPAPP
+#   $PID_KPAPP:
 #     # TODO: not add related code yet.
 #     Should confirm already mount fuse
 #     file system.
@@ -170,8 +170,8 @@ function wine_restore_prefix(){
     # "rm -rf" included, must check $WINEPREFIX first
     [[ -z "$WINEPREFIX" ]] && echo "[$(basename "${BASH_SOURCE[0]}"):${FUNCNAME[0]}] ERROR: \$WINEPREFIX not set, could not restore wine prefix." >&2 && exit 1
 
-    mkdir -p "$MNT_MYAPP/myapp_prefix/wine.$WINEARCH"
-    [[ ! -d "$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}/drive_d" ]] && mkdir -p "$APPIMAGE_CACHE_DIR/opt/${MYAPP_NAME}/drive_d"
+    mkdir -p "$MNT_KPAPP/kpapp_prefix/wine.$WINEARCH"
+    [[ ! -d "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/drive_d" ]] && mkdir -p "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/drive_d"
 
     # only setup wineprefix and do nothing
     #[[ ! -d $WINEPREFIX ]] && wine cmd /C exit >&3 2>&4
@@ -189,17 +189,17 @@ function wine_restore_prefix(){
     # D: drive is moved outside of $WINEPREFIX
     # you can feel free to delete your WINEPREFIX and just package D: drive into appimage
     ln -sfn ../../../../drive_d "$WINEPREFIX/dosdevices/d:"
-    #refer path: .../${MYAPP_NAME}/myapp_prefix/wine.win64/pfx/drive_c/myapp_patch_reg
-    [[ ! -L "$MNT_MYAPP/myapp_patch_reg" ]] && ln -sfn ../../../../myapp_patch_reg "$WINEPREFIX/drive_c/myapp_patch_reg"
+    #refer path: .../${KPAPP_NAME}/kpapp_prefix/wine.win64/pfx/drive_c/kpapp_patch_reg
+    [[ ! -L "$MNT_KPAPP/kpapp_patch_reg" ]] && ln -sfn ../../../../kpapp_patch_reg "$WINEPREFIX/drive_c/kpapp_patch_reg"
 
     # Font directory is moved outside of $WINEPREFIX
     # this is a simple solution for font issue in japanese games
-    # just place some CJK font in myapp_fonts directory and package it in appimage
+    # just place some CJK font in kpapp_fonts directory and package it in appimage
     if [[ ! -L "$WINEPREFIX/drive_c/windows/Fonts" ]];
     then
         rm -rf "$WINEPREFIX/drive_c/windows/Fonts"
-        #refer path: .../{MYAPP_NAME}/myapp_prefix/wine.win64/pfx/drive_c/windows/Fonts
-        ln -sfnv ../../../../../myapp_fonts "$WINEPREFIX/drive_c/windows/Fonts"
+        #refer path: .../{KPAPP_NAME}/kpapp_prefix/wine.win64/pfx/drive_c/windows/Fonts
+        ln -sfnv ../../../../../kpapp_fonts "$WINEPREFIX/drive_c/windows/Fonts"
     fi
 
     if [[ -d "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming" && ! -L "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming" ]];
@@ -208,7 +208,7 @@ function wine_restore_prefix(){
         mv -f "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming" "$MNT_HOME/AppData"
         rm -rf "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming"
     fi
-    #refer path: .../${MNT_MYAPP}/opt/${MYAPP_NAME}/myapp_prefix/wine.win64/pfx/drive_c/users/$USER/AppData/Roaming
+    #refer path: .../${MNT_KPAPP}/opt/${KPAPP_NAME}/kpapp_prefix/wine.win64/pfx/drive_c/users/$USER/AppData/Roaming
     ln -sfnv ../../../../../../../../../home/public_user/AppData/Roaming "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming"
 
     echo "end >>>>>>>> [${FUNCNAME[0]}]" >&3
@@ -248,8 +248,8 @@ function wine_wait_shutdown(){
 ##############################################
 ## Patch some registry into wineprefix
 # Required env:
-#   $MNT_MYAPP
-#   $PID_MYAPP:
+#   $MNT_KPAPP
+#   $PID_KPAPP:
 #     # TODO: not add related code yet.
 #     Should confirm already mount fuse
 #     file system.
@@ -257,7 +257,7 @@ function wine_wait_shutdown(){
 function wine_patch_reg(){
     echo "start >>>>>>>> [${FUNCNAME[0]}]" >&3
 
-    [[ -z "$MNT_MYAPP" ]] && echo "[$(basename "${BASH_SOURCE[0]}"):${FUNCNAME[0]}] ERROR: \$MNT_MYAPP not set" >&2 && exit
+    [[ -z "$MNT_KPAPP" ]] && echo "[$(basename "${BASH_SOURCE[0]}"):${FUNCNAME[0]}] ERROR: \$MNT_KPAPP not set" >&2 && exit
 
     # I tried to disable autostart winedbg via loading the .reg by regedit but failed.
     # as a workaround I use winetricks to disable autostart debugger.
@@ -266,22 +266,22 @@ function wine_patch_reg(){
     #winetricks autostart_winedbg=disabled
     #"$WINETRICKS_BIN" autostart_winedbg=disabled >&3 2>&4
 
-    if [[ -n "$(ls "$MNT_MYAPP"/myapp_patch_reg/*.reg 2>/dev/null )" ]];
+    if [[ -n "$(ls "$MNT_KPAPP"/kpapp_patch_reg/*.reg 2>/dev/null )" ]];
     then
-        #for i in $(ls "$MNT_MYAPP"/myapp_patch_reg/*.reg); do
-        for i in "$MNT_MYAPP"/myapp_patch_reg/*.reg; do
+        #for i in $(ls "$MNT_KPAPP"/kpapp_patch_reg/*.reg); do
+        for i in "$MNT_KPAPP"/kpapp_patch_reg/*.reg; do
             # ls /full/path/of/*.reg will output full path of file, need to use $(basename "$i") to get the file name.
             [[ -f "$i" ]] && i=$(basename "$i") || continue
-            wine regedit "c:\\myapp_patch_reg\\$i"
+            wine regedit "c:\\kpapp_patch_reg\\$i"
         done
     fi
 
-    if [[ -n "$(ls "$MNT_MYAPP"/myapp_patch_reg/"$WINEARCH"/*.reg 2>/dev/null )" ]];
+    if [[ -n "$(ls "$MNT_KPAPP"/kpapp_patch_reg/"$WINEARCH"/*.reg 2>/dev/null )" ]];
     then
-        for i in "$MNT_MYAPP"/myapp_patch_reg/"$WINEARCH"/*.reg; do
+        for i in "$MNT_KPAPP"/kpapp_patch_reg/"$WINEARCH"/*.reg; do
             # ls /full/path/of/*.reg will output full path of file, need to use $(basename "$i") to get the file name.
             [[ -f "$i" ]] && i=$(basename "$i") || continue
-            wine regedit "c:\\myapp_patch_reg\\$WINEARCH\\$i"
+            wine regedit "c:\\kpapp_patch_reg\\$WINEARCH\\$i"
         done
     fi
 
@@ -317,7 +317,7 @@ function wine_run_winetricks(){
     wait
     echo "[${FUNCNAME[0]}:70%] restore completed, wait shutdown prefix"
     wine_wait_shutdown >&3 2>&4
-    MYAPPDEBUG_COLOR=1 debug_print_env "HOME" "XDG_CONFIG_HOME" "MYAPP_FUSE" "UNIONFS_BIN" "WINETRICKS_BIN"
+    KPAPPDEBUG_COLOR=1 debug_print_env "HOME" "XDG_CONFIG_HOME" "KPAPP_FUSE" "UNIONFS_BIN" "WINETRICKS_BIN"
     echo "[${FUNCNAME[0]}:100%] launch"
     #"$APPDIR"/usr/bin/winetricks "$@"
     "$WINETRICKS_BIN" "$@" >&3 2>&4
@@ -333,8 +333,8 @@ function wine_run_winetricks(){
 #   $next_parameters passed from outside.
 #
 # Required env:
-#   $MNT_MYAPP
-#   $PID_MYAPP:
+#   $MNT_KPAPP
+#   $PID_KPAPP:
 #     Should already mounted fuse file system.
 #   $EXENAME
 #   $EXE_LDIR
@@ -369,10 +369,10 @@ function wine_run_exe(){
         savedata_replace
     fi
 
-    cd "$MNT_MYAPP/$EXE_LDIR" || exit 2 # Use the app installed location. Some .exe may not run if not cd into excute directory
+    cd "$MNT_KPAPP/$EXE_LDIR" || exit 2 # Use the app installed location. Some .exe may not run if not cd into excute directory
 
     #"$APPDIR"/usr/bin/winetricks sandbox >/dev/null 2>&1 && wine "${EXE_WROOT}:\\${EXE_WDIR}\\$EXENAME" "$@"     # must use dos-style path instead of unix-style path if winetricks sandbox was set.
-    MYAPPDEBUG_COLOR=1 debug_print_env "HOME" "XDG_CONFIG_HOME" "MYAPP_FUSE" "UNIONFS_BIN" 
+    KPAPPDEBUG_COLOR=1 debug_print_env "HOME" "XDG_CONFIG_HOME" "KPAPP_FUSE" "UNIONFS_BIN" 
     echo "[${FUNCNAME[0]}:100%] launch"
     wine "${EXE_WROOT}:\\${EXE_WDIR}\\$EXENAME" "$@" >&3 2>&4
 
@@ -382,7 +382,7 @@ function wine_run_exe(){
 
 
 ##############################################
-[[ "$0" == "${BASH_SOURCE[0]}" && $MYAPPDEBUG -eq 1 ]] && wine_test_env
+[[ "$0" == "${BASH_SOURCE[0]}" && $KPAPPDEBUG -eq 1 ]] && wine_test_env
 if [[ "$0" == "${BASH_SOURCE[0]}" ]];
 then
     [[ -n $APPDIR ]] || echo "[$(basename "${BASH_SOURCE[0]}")] required \$APPDIR but it was not set" >&2
