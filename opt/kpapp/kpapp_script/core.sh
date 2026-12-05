@@ -179,7 +179,7 @@ EOF
                 TEMP_KEY_WORD="${TEMP_KEY_WORD##\"}"
                 TEMP_KEY_WORD="${TEMP_KEY_WORD%%\"}"
                 [[ -z "$TEMP_KEY_WORD" ]] && continue
-                echo '      LANG='"$TEMP_KEY_WORD"
+                echo '    LANG='"$TEMP_KEY_WORD"
             done
     fi
     unset TEMP_KEY_WORD
