@@ -1,4 +1,5 @@
 *.AppImage
+*.appimage
 /.DirIcon
 /.vscode
 /output

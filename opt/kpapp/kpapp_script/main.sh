@@ -2,7 +2,7 @@
 
 # AppRun Script version
 # date -u +%s
-KPAPPRUN_VERSION=4.0.1
+KPAPPRUN_VERSION=4.0.2
 export KPAPPRUN_VERSION
 
 
@@ -31,10 +31,11 @@ export KPAPPRUN_VERSION
 
 #############################################
 ## env settings
-SELF=$(readlink -f "$0")
+SELF="$(readlink -f "$0")"
 # moved script from HERE(AppDir) to HERE/opt/${KPAPP_NAME}/kpapp_script/, therefore use $APPDIR to replace $HERE
-HERE=${SELF%/*}
-[[ -z $APPDIR ]] && APPDIR=${SELF%/opt/*}
+HERE="${SELF%/*}"
+[[ -z "$APPDIR" ]] && APPDIR="${SELF%/opt/*}"
+[[ -z "$KPAPP_NAME" ]] && KPAPP_NAME="$(basename "${HERE%/*}")"
 
 # keep a backup of $PATH location. Because later I will compare the version number of local winetricks and builtin winetricks.
 export PATH_OLD="$PATH"

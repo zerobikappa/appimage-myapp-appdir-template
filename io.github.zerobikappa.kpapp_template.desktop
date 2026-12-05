@@ -1,14 +1,1 @@
-#!/usr/bin/env xdg-open
-[Desktop Entry]
-Version=1.0
-Type=Application
-
-Name=kpapp-template
-Comment=appimage appdir template
-Categories=Development;Building;
-
-Icon=kpapp-template
-# AppRun script will exec AppDir/usr/bin/kpapp
-Exec=kpapp-template
-Terminal=false
-
+usr/share/applications/io.github.zerobikappa.kpapp_template.desktop
